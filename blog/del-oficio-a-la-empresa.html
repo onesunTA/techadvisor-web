@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Del oficio a la empresa: lo que nadie le enseña al contratista hispano | TechAdvisor</title>
+  <meta name="description" content="El contratista hispano que lleva años trabajando duro y sigue en el mismo lugar no tiene un problema de oficio — tiene un problema de empresa. Aquí está la diferencia." />
+  <meta name="keywords" content="contratista hispano empresa, del oficio a la empresa, cómo crecer empresa construcción hispano, contratista a empresario, sistemas para contratistas" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Del oficio a la empresa: lo que nadie le enseña al contratista hispano" />
+  <meta property="og:description" content="Años de trabajo duro y sigues en el mismo lugar. No es tu oficio el problema. Es la falta de empresa. Este artículo explica la diferencia." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://techadvisor.marketing/blog/del-oficio-a-la-empresa" />
+  <meta property="og:image" content="https://techadvisor.marketing/img/og-articulo-pilar.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Canonical -->
+  <link rel="canonical" href="https://techadvisor.marketing/blog/del-oficio-a-la-empresa" />
+
+  <!-- Schema — BlogPosting -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Del oficio a la empresa: lo que nadie le enseña al contratista hispano",
+    "description": "El contratista hispano que lleva años trabajando duro y sigue en el mismo lugar no tiene un problema de oficio — tiene un problema de empresa.",
+    "author": {
+      "@type": "Person",
+      "name": "Irving Pérez",
+      "jobTitle": "Fundador y CEO de TechAdvisor",
+      "url": "https://techadvisor.marketing"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "TechAdvisor",
+      "logo": "https://techadvisor.marketing/logo/TA1.png",
+      "url": "https://techadvisor.marketing"
+    },
+    "datePublished": "2026-05-28",
+    "dateModified": "2026-05-28",
+    "mainEntityOfPage": "https://techadvisor.marketing/blog/del-oficio-a-la-empresa",
+    "articleSection": "Estrategia de Negocio",
+    "keywords": "contratista hispano, empresa construcción, del oficio a la empresa, sistemas negocio"
+  }
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal: #086E77;
+      --teal-lt: #0a8c97;
+      --orange: #F97316;
+      --navy: #0F172A;
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --text: #0F172A;
+      --slate: #334155;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --radius: 10px;
+      --radius-lg: 16px;
+      --shadow: 0 8px 32px rgba(0,0,0,.08);
+      --transition: .2s ease;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--navy);
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-logo img { height: 28px; }
+    .nav-logo-text { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 18px; color: #fff; }
+    .nav-logo-text span { color: var(--teal); }
+    .nav-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255,255,255,.65);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+    .nav-back:hover { color: #fff; }
+    .nav-back svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2.5; }
+
+    /* ── HERO ARTICLE ── */
+    .article-hero {
+      background: linear-gradient(160deg, #060d18 0%, #0d1f2d 60%, #060d18 100%);
+      padding: 72px 24px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .article-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(8,110,119,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(8,110,119,.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+    .article-hero-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .article-category {
+      display: inline-block;
+      background: rgba(8,110,119,.3);
+      color: #5ecfdb;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+    }
+    .article-hero h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(28px, 5vw, 48px);
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+    .article-hero h1 span { color: var(--teal); }
+    .article-lede {
+      font-size: clamp(16px, 2vw, 20px);
+      color: rgba(255,255,255,.65);
+      line-height: 1.6;
+      margin-bottom: 32px;
+      max-width: 640px;
+    }
+    .article-meta {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .article-meta-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .author-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .author-info { display: flex; flex-direction: column; }
+    .author-name { font-size: 13px; font-weight: 700; color: #fff; }
+    .author-role { font-size: 11px; color: rgba(255,255,255,.45); }
+    .article-meta-sep { color: rgba(255,255,255,.2); }
+    .article-meta-date { font-size: 12px; color: rgba(255,255,255,.4); }
+    .article-meta-read { font-size: 12px; color: rgba(255,255,255,.4); }
+
+    /* ── ARTICLE BODY ── */
+    .article-body {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 56px 24px 80px;
+    }
+
+    .article-body h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(20px, 2.5vw, 26px);
+      font-weight: 800;
+      color: var(--navy);
+      margin-top: 56px;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+    .article-body h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-top: 36px;
+      margin-bottom: 14px;
+    }
+    .article-body p {
+      margin-bottom: 22px;
+      color: var(--slate);
+      font-size: 16px;
+      line-height: 1.8;
+    }
+    .article-body strong { color: var(--text); font-weight: 700; }
+    .article-body ul, .article-body ol {
+      margin-bottom: 22px;
+      padding-left: 28px;
+    }
+    .article-body li {
+      color: var(--slate);
+      font-size: 16px;
+      line-height: 1.8;
+      margin-bottom: 8px;
+    }
+
+    /* Pull quote */
+    .pull-quote {
+      border-left: 4px solid var(--teal);
+      padding: 20px 28px;
+      margin: 40px 0;
+      background: rgba(8,110,119,.05);
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+    .pull-quote p {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(17px, 2vw, 21px);
+      font-weight: 600;
+      color: var(--navy);
+      font-style: italic;
+      line-height: 1.45;
+      margin-bottom: 0;
+    }
+    .pull-quote cite {
+      display: block;
+      margin-top: 10px;
+      font-size: 13px;
+      font-style: normal;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Callout box */
+    .callout {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 32px;
+      margin: 40px 0;
+      box-shadow: var(--shadow);
+    }
+    .callout-label {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 12px;
+    }
+    .callout h4 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .callout p {
+      margin-bottom: 0;
+      font-size: 15px;
+    }
+    .callout ul { margin-bottom: 0; }
+
+    /* Numbered insight */
+    .insight-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin: 40px 0;
+    }
+    .insight-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 22px;
+    }
+    .insight-num {
+      font-family: 'Poppins', sans-serif;
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--teal);
+      opacity: .25;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+    .insight-card h4 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .insight-card p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 0;
+    }
+
+    /* Divider */
+    .article-divider {
+      border: none;
+      border-top: 1.5px solid var(--border);
+      margin: 48px 0;
+    }
+
+    /* CTA inline */
+    .cta-inline {
+      background: linear-gradient(135deg, #060d18 0%, var(--teal) 100%);
+      border-radius: var(--radius-lg);
+      padding: 40px 36px;
+      margin: 56px 0;
+      text-align: center;
+    }
+    .cta-inline h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(18px, 2.5vw, 24px);
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 12px;
+      line-height: 1.25;
+    }
+    .cta-inline p {
+      color: rgba(255,255,255,.65);
+      font-size: 15px;
+      margin-bottom: 24px;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+    .btn-white { background: #fff; color: var(--teal); }
+    .btn-orange { background: var(--orange); color: #fff; }
+
+    /* Author bio */
+    .author-bio {
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 28px;
+      margin: 56px 0 40px;
+    }
+    .author-bio-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 800;
+      font-size: 22px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .author-bio-text h4 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .author-bio-text span {
+      font-size: 12px;
+      color: var(--teal);
+      font-weight: 700;
+      display: block;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .author-bio-text p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 0;
+    }
+
+    /* Related posts */
+    .related {
+      padding: 40px 24px 80px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .related-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 24px;
+    }
+    .related-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .related-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px 22px;
+      text-decoration: none;
+      transition: box-shadow var(--transition), transform var(--transition);
+      display: block;
+    }
+    .related-card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+    .related-card-tag { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); display: block; margin-bottom: 8px; }
+    .related-card h4 { font-family: 'Poppins', sans-serif; font-size: 15px; font-weight: 700; color: var(--navy); line-height: 1.3; margin-bottom: 8px; }
+    .related-card p { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 0; }
+
+    /* FOOTER */
+    footer {
+      background: var(--navy);
+      border-top: 1px solid rgba(255,255,255,.07);
+      padding: 40px 24px;
+      text-align: center;
+    }
+    .footer-inner { max-width: 760px; margin: 0 auto; }
+    .footer-logo {
+      font-family: 'Poppins', sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .footer-logo span { color: var(--teal); }
+    .footer-tagline { font-size: 13px; color: rgba(255,255,255,.4); margin-bottom: 20px; }
+    .footer-links { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px; }
+    .footer-links a { font-size: 13px; color: rgba(255,255,255,.5); text-decoration: none; transition: color var(--transition); }
+    .footer-links a:hover { color: #fff; }
+    .footer-copy { font-size: 12px; color: rgba(255,255,255,.25); }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      .author-bio { flex-direction: column; }
+      .insight-grid { grid-template-columns: 1fr; }
+      .related-grid { grid-template-columns: 1fr; }
+      .callout { padding: 22px 20px; }
+      .pull-quote { padding: 16px 20px; }
+      .cta-inline { padding: 28px 20px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ══════════════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════════════ -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <img src="../logo/TA1.png" alt="TechAdvisor" onerror="this.style.display='none'">
+      <span class="nav-logo-text">Tech<span>Advisor</span></span>
+    </a>
+    <a href="../index.html#contenido" class="nav-back">
+      <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      Blog
+    </a>
+  </div>
+</nav>
+
+
+<!-- ══════════════════════════════════════════════
+     HERO DEL ARTÍCULO
+══════════════════════════════════════════════ -->
+<header class="article-hero">
+  <div class="article-hero-inner">
+    <span class="article-category">Estrategia de Negocio · Artículo Pilar</span>
+    <h1>Del oficio a la empresa: <span>lo que nadie le enseña al contratista hispano</span></h1>
+    <p class="article-lede">Años de trabajo duro y sigues en el mismo lugar. No es tu oficio el problema. Es que nadie te enseñó a construir empresa. Esa es la diferencia entre los que escalan y los que se quedan solos.</p>
+    <div class="article-meta">
+      <div class="article-meta-author">
+        <div class="author-avatar">IP</div>
+        <div class="author-info">
+          <span class="author-name">Irving Pérez</span>
+          <span class="author-role">Fundador, TechAdvisor</span>
+        </div>
+      </div>
+      <span class="article-meta-sep">·</span>
+      <span class="article-meta-date">Mayo 2026</span>
+      <span class="article-meta-sep">·</span>
+      <span class="article-meta-read">9 min de lectura</span>
+    </div>
+  </div>
+</header>
+
+
+<!-- ══════════════════════════════════════════════
+     CUERPO DEL ARTÍCULO
+══════════════════════════════════════════════ -->
+<article class="article-body">
+
+  <p>Conozco a ese contratista. Lleva diez años en el oficio. Sabe hacer el trabajo mejor que nadie. Sus clientes lo recomiendan. Nunca ha entregado un trabajo mal hecho.</p>
+
+  <p>Y sin embargo, este año va a ganar más o menos lo mismo que el año pasado. Y el año antes de ese. El problema no es que sea malo en lo que hace. El problema es que <strong>nadie le enseñó a construir empresa</strong>.</p>
+
+  <p>Yo lo sé porque lo viví. Tengo una empresa de construcción en Houston. Y cuando arrancamos, cometí los mismos errores que comete casi todo contratista hispano que quiere crecer: operé por referidos, llevé los números en la cabeza, y dependía de estar presente en cada trabajo para que las cosas salieran bien.</p>
+
+  <p>Ese modelo tiene un techo. Literalmente.</p>
+
+  <div class="pull-quote">
+    <p>"No hay contratista que llegue hasta aquí por ser malo en su oficio. El que no escala no tiene un problema de trabajo — tiene un problema de empresa."</p>
+    <cite>— Irving Pérez, fundador de TechAdvisor</cite>
+  </div>
+
+  <h2>La trampa del trabajo bien hecho</h2>
+
+  <p>Cuando empiezas a construir bien, tus clientes te recomiendan. Los referidos llegan. El trabajo no para. Y en ese momento haces algo completamente lógico: te enfocas en hacer más trabajo.</p>
+
+  <p>El problema es que eso te convierte en el cuello de botella de tu propio negocio.</p>
+
+  <p>El día que te enfermas, el negocio se para. El día que hay temporada lenta y nadie recomienda a nadie, el negocio se para. El día que quieres tomarte una semana, el negocio se para.</p>
+
+  <p>Eso no es una empresa. Eso es un trabajo propio con más responsabilidad y menos estabilidad que trabajar para alguien más.</p>
+
+  <h3>El síntoma más común que nadie nombra</h3>
+
+  <p>¿Sabes cuánto ganaste exactamente el mes pasado? No cuánto facturaste — cuánto te quedó después de materiales, mano de obra, overhead, comisión de vendedores y gastos del negocio.</p>
+
+  <p>La mayoría de los contratistas que conozco no pueden responder esa pregunta con un número exacto. Tienen una idea, una sensación: "estuvo bien", "fue regular", "tuve un problema con ese trabajo".</p>
+
+  <p>Operar con sensaciones en lugar de números es la raíz de casi todos los problemas de crecimiento.</p>
+
+  <div class="callout">
+    <span class="callout-label">El cálculo real</span>
+    <h4>¿Cuánto le cuesta no saber sus números?</h4>
+    <p>En mi empresa, descubrí que había trabajos que creíamos rentables y en realidad tenían margen negativo una vez que contábamos overhead real. Solo al implementar job costing por trabajo pudimos tomar decisiones: qué trabajo aceptar, qué precio mínimo firmar, qué vendedor está trayendo rentabilidad real.</p>
+  </div>
+
+  <h2>Lo que separa al contratista del empresario</h2>
+
+  <p>No es el tamaño de la empresa. No es cuántos años llevan. No es el oficio ni el mercado ni la suerte. Es una sola cosa:</p>
+
+  <p><strong>El empresario construye sistemas. El contratista hace el trabajo.</strong></p>
+
+  <p>Un sistema es cualquier proceso que funciona sin que tú estés presente para activarlo. Un proceso de seguimiento de leads que corre solo. Una estructura de comisiones que incentiva al equipo correctamente. Una forma de calcular si un trabajo va a ser rentable antes de firmarlo. Un sitio web que genera clientes mientras duermes.</p>
+
+  <p>Cuando tienes sistemas, tienes una empresa. Cuando no los tienes, tienes un oficio.</p>
+
+  <div class="insight-grid">
+    <div class="insight-card">
+      <div class="insight-num">01</div>
+      <h4>Presencia digital</h4>
+      <p>Un sitio web y un Google Business Profile optimizado generan leads mientras duermes. Sin esto, existes solo para quien ya te conoce.</p>
+    </div>
+    <div class="insight-card">
+      <div class="insight-num">02</div>
+      <h4>Sistema de seguimiento</h4>
+      <p>Un CRM captura cada lead y lo trabaja automáticamente. Sin esto, el 60-70% de los leads potenciales mueren en un chat de WhatsApp.</p>
+    </div>
+    <div class="insight-card">
+      <div class="insight-num">03</div>
+      <h4>Datos reales</h4>
+      <p>Saber el costo por trabajo, la rentabilidad por servicio y de dónde vienen los mejores clientes. Sin esto, las decisiones son por instinto.</p>
+    </div>
+    <div class="insight-card">
+      <div class="insight-num">04</div>
+      <h4>Estructura de equipo</h4>
+      <p>Comisiones claras, roles definidos, proceso de onboarding. Sin esto, el crecimiento depende de que el dueño esté presente en todo.</p>
+    </div>
+  </div>
+
+  <h2>El problema con los consejos de internet</h2>
+
+  <p>Existen miles de artículos sobre cómo hacer crecer un negocio de construcción. El problema es que casi todos están escritos pensando en un contratista anglosajón con acceso a capital, con inglés fluido, con una red de contactos establecida en cámaras de comercio locales.</p>
+
+  <p>El contratista hispano tiene un contexto diferente. Muchas veces llegó a Estados Unidos con el oficio aprendido en México, El Salvador, Honduras o Guatemala. Construyó su reputación con trabajo duro, no con networking. Sus primeros clientes fueron familiares, amigos, vecinos de la comunidad. Y en ese contexto, los referidos funcionaron tan bien que nunca hubo razón para salir de ahí.</p>
+
+  <p>Hasta que hubo razón.</p>
+
+  <p>La temporada lenta. El competidor que apareció con más visibilidad. El cliente que lo buscó en Google y no lo encontró. El lead que mandó mensaje por WhatsApp y no recibió respuesta a tiempo.</p>
+
+  <div class="pull-quote">
+    <p>"El referido es el canal más eficiente cuando funciona. Y el más frágil cuando no hay nadie que recomiende."</p>
+  </div>
+
+  <h2>Lo que aprendí construyendo mi empresa</h2>
+
+  <p>Cuando construí los sistemas para mi empresa, no lo hice por teoría de negocios. Lo hice porque me cansé de operar en el caos.</p>
+
+  <p>Algunos de los cambios más importantes que hicimos:</p>
+
+  <ul>
+    <li><strong>Páginas de ciudad en 18 mercados del área de Houston.</strong> Antes teníamos un sitio web genérico. Ahora cuando alguien busca "roofing en Katy, TX" o "contratista de techo en Pearland", nuestra empresa aparece. Ese cambio generó más de 12 leads orgánicos por mes sin pagar un solo anuncio para esas búsquedas.</li>
+    <li><strong>Job costing real por trabajo.</strong> Descubrimos que el break-even en roofing con nuestros costos es $301 por square. Por debajo de eso se pierde dinero aunque se vea activo. Ahora ningún vendedor firma un contrato que no genere mínimo $2,000 de profit neto.</li>
+    <li><strong>CRM con seguimiento automático.</strong> Antes los leads llegaban a WhatsApp y morían ahí. Ahora cada lead entra al CRM, recibe seguimiento automatizado y tiene una probabilidad de cierre 3x mayor que cuando dependía de que yo recordara llamar.</li>
+    <li><strong>Estructura de comisiones por escrito.</strong> Un documento que explica exactamente qué gana cada vendedor en cada escenario. Sin ambigüedad, sin conversaciones incómodas. El vendedor sabe exactamente qué está firmando y para qué está trabajando.</li>
+  </ul>
+
+  <p>¿Fue difícil implementar todo eso? Sí. ¿Requirió tiempo? Sí. ¿Lo hubiera podido hacer antes? Absolutamente.</p>
+
+  <h2>Por qué TechAdvisor existe</h2>
+
+  <p>Cuando construí esos sistemas para mi empresa, me di cuenta de que la mayoría de los contratistas hispanos no los tienen. No porque no quieran, sino porque nadie les ofreció las herramientas correctas en el idioma correcto, con el contexto correcto.</p>
+
+  <p>Las soluciones de tecnología que existen para la industria de construcción están diseñadas para empresas medianas a grandes, con equipos de administración, con presupuestos de software de miles de dólares al mes.</p>
+
+  <p>TechAdvisor es la versión para el contratista que está construyendo. Que todavía está en esa transición de oficio a empresa. Que quiere los mismos sistemas, pero sin la complejidad innecesaria y sin el precio inaccesible.</p>
+
+  <div class="callout">
+    <span class="callout-label">Lo que hacemos</span>
+    <h4>Tecnología y estrategia para contratistas hispanos</h4>
+    <ul>
+      <li>Páginas web optimizadas para Google — que generan leads reales en tu área</li>
+      <li>CRM pre-configurado para empresas de construcción — pipelines, automatizaciones, seguimiento</li>
+      <li>Talleres y capacitación — para contratistas que quieren entender sus números y su negocio</li>
+      <li>RoofDesk — software de gestión específico para empresas de roofing</li>
+    </ul>
+  </div>
+
+  <h2>El primer paso que cambia todo</h2>
+
+  <p>Si eres contratista y leíste hasta aquí, probablemente ya sabes cuál es tu brecha. No es el oficio. No es la calidad del trabajo. Es la infraestructura que rodea ese trabajo.</p>
+
+  <p>El primer paso no es contratar un equipo de marketing. No es pagar miles de dólares en anuncios. El primer paso es responder honestamente estas tres preguntas:</p>
+
+  <ol>
+    <li>¿Sé exactamente cuánto gané el mes pasado por trabajo?</li>
+    <li>¿Tengo un proceso documentado para dar seguimiento a cada lead nuevo?</li>
+    <li>¿Si yo no estuviera disponible una semana, el negocio seguiría funcionando?</li>
+  </ol>
+
+  <p>Si respondiste "no" a alguna de esas tres, ya sabes dónde empieza la empresa.</p>
+
+  <p>El oficio ya lo tienes. Lo que viene ahora es construir lo que rodea al oficio.</p>
+
+  <p>Eso es lo que nadie te enseña. Y eso es exactamente lo que TechAdvisor está aquí para hacer contigo.</p>
+
+  <hr class="article-divider">
+
+  <!-- CTA inline -->
+  <div class="cta-inline">
+    <h3>¿Listo para empezar a construir empresa?</h3>
+    <p>Cada semana hacemos un taller en vivo donde Irving trabaja directamente con contratistas en sus sistemas de clientes, seguimiento y datos. $39 por 90 minutos.</p>
+    <a href="../taller-clientes.html" class="btn btn-white">
+      Ver el próximo taller
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+  </div>
+
+  <!-- Author bio -->
+  <div class="author-bio">
+    <div class="author-bio-avatar">IP</div>
+    <div class="author-bio-text">
+      <h4>Irving Pérez</h4>
+      <span>Fundador de TechAdvisor · Dueño de empresa de construcción en Texas</span>
+      <p>Soy contratista de roofing en Houston. Construí mi empresa desde cero y en el proceso aprendí qué sistemas separan una empresa de un trabajo propio. TechAdvisor nació para llevar esos sistemas a otros contratistas hispanos que están en el mismo camino.</p>
+    </div>
+  </div>
+
+</article>
+
+
+<!-- ══════════════════════════════════════════════
+     ARTÍCULOS RELACIONADOS
+══════════════════════════════════════════════ -->
+<section class="related">
+  <h2 class="related-title">Continúa leyendo</h2>
+  <div class="related-grid">
+    <a href="#" class="related-card">
+      <span class="related-card-tag">Clientes</span>
+      <h4>Por qué el referido solo no es suficiente para crecer tu empresa de construcción</h4>
+      <p>El canal más fácil también es el más frágil. Así se sale de esa dependencia.</p>
+    </a>
+    <a href="#" class="related-card">
+      <span class="related-card-tag">Datos</span>
+      <h4>¿Cuánto ganas realmente por trabajo? La pregunta que todo contratista debería poder responder</h4>
+      <p>Facturación no es ganancia. Así se calcula el número real.</p>
+    </a>
+    <a href="#" class="related-card">
+      <span class="related-card-tag">Google</span>
+      <h4>Google Business Profile para contratistas: el activo gratuito más poderoso que la mayoría ignora</h4>
+      <p>El mapa de Google aparece antes que cualquier anuncio pagado.</p>
+    </a>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Tech<span>Advisor</span></div>
+    <p class="footer-tagline">Del oficio a la empresa. Tecnología para contratistas hispanos.</p>
+    <nav class="footer-links">
+      <a href="../index.html">Inicio</a>
+      <a href="../sitios-web.html">Sitios Web</a>
+      <a href="../software.html">CRM</a>
+      <a href="../eventos.html">Academy</a>
+      <a href="../taller-clientes.html">Taller $39</a>
+    </nav>
+    <p class="footer-copy">&copy; 2026 TechAdvisor · Houston, TX</p>
+  </div>
+</footer>
+
+</body>
+</html>

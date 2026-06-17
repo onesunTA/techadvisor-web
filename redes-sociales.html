@@ -1,0 +1,1926 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Redes Sociales para Contratistas | TechAdvisor Houston</title>
+  <meta name="description" content="Gestión profesional de redes sociales para contratistas. Instagram, Facebook y TikTok. Contenido bilingüe, diseño premium y estrategia mensual. Houston, TX." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --purple:    #086E77;
+      --purple-lt: #e8f7f8;
+      --orange:    #F97316;
+      --orange-dk: #ea6c0a;
+      --navy:      #0F172A;
+      --slate:     #334155;
+      --muted:     #64748B;
+      --bg:        #F8FAFC;
+      --surface:   #FFFFFF;
+      --border:    #E2E8F0;
+      --radius:    10px;
+      --radius-lg: 16px;
+      --shadow:    0 4px 24px rgba(0,0,0,.07);
+      --shadow-lg: 0 12px 48px rgba(0,0,0,.11);
+      --transition: 220ms ease;
+      --max:       1100px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Open Sans', sans-serif;
+      font-size: 16px; line-height: 1.65;
+      color: var(--navy); background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    .container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+    /* ── Scroll animations ──────────────────────── */
+    .fade-up {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      .fade-up { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* ── Navbar ─────────────────────────────────── */
+    #navbar {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow var(--transition), backdrop-filter var(--transition), background var(--transition);
+    }
+    #navbar.scrolled {
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background: rgba(255,255,255,0.88);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px; gap: 16px;
+    }
+    .nav-logo { flex-shrink: 0; }
+    .nav-logo img { height: 44px; width: auto; max-width: none; display: block; }
+    .nav-links {
+      display: flex; align-items: center; gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: 'Open Sans', sans-serif;
+      font-size: 14px; font-weight: 600; color: var(--slate);
+      transition: color var(--transition);
+    }
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--purple); }
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .lang-toggle {
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px; font-weight: 700;
+      padding: 6px 16px; border-radius: 100px;
+      border: 2px solid var(--purple); color: var(--purple);
+      background: transparent; cursor: pointer;
+      transition: background var(--transition), color var(--transition);
+    }
+    .lang-toggle:hover { background: var(--purple-lt); }
+    .btn-nav-cta {
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px; font-weight: 700;
+      padding: 10px 20px; border-radius: var(--radius);
+      background: var(--orange); color: #fff; border: none; cursor: pointer;
+      transition: background var(--transition), transform var(--transition);
+      white-space: nowrap;
+    }
+    .btn-nav-cta:hover { background: var(--orange-dk); transform: translateY(-1px); }
+
+    /* hamburger */
+    .hamburger {
+      display: none; flex-direction: column; justify-content: center; gap: 5px;
+      width: 36px; height: 36px; background: none; border: none; cursor: pointer; padding: 4px;
+    }
+    .hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: var(--navy); border-radius: 2px;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none; flex-direction: column;
+      background: var(--surface); border-top: 1px solid var(--border);
+      padding: 16px 24px 20px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-nav-link {
+      font-size: 15px; font-weight: 600; color: var(--slate);
+      padding: 10px 0; border-bottom: 1px solid var(--border);
+      transition: color var(--transition);
+    }
+    .mobile-nav-link:last-of-type { border-bottom: none; }
+    .mobile-nav-link:hover { color: var(--purple); }
+    .mobile-menu-actions {
+      display: flex; align-items: center; gap: 10px; margin-top: 16px; flex-wrap: wrap;
+    }
+
+    /* ── Section base ───────────────────────────── */
+    section { padding: 88px 0; }
+    .eyebrow {
+      display: block;
+      font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--purple); margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(28px, 3.8vw, 44px);
+      font-weight: 800; line-height: 1.15;
+      color: var(--navy); letter-spacing: -.02em;
+      margin-bottom: 16px;
+    }
+    .section-title .hl { color: var(--orange); }
+    .section-sub {
+      font-size: 17px; color: var(--muted); line-height: 1.65;
+      max-width: 580px; margin-bottom: 48px;
+    }
+    .text-center { text-align: center; }
+    .text-center .section-sub { margin-left: auto; margin-right: auto; }
+
+    /* ── Buttons ────────────────────────────────── */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      font-family: 'Poppins', sans-serif; font-weight: 700;
+      border-radius: var(--radius); cursor: pointer;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      border: none; text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--orange); color: #fff;
+      padding: 14px 28px; font-size: 15px;
+    }
+    .btn-primary:hover { background: var(--orange-dk); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(249,115,22,.3); }
+    .btn-secondary {
+      background: transparent; color: var(--purple);
+      padding: 13px 28px; font-size: 15px;
+      border: 2px solid var(--purple);
+    }
+    .btn-secondary:hover { background: var(--purple-lt); transform: translateY(-2px); }
+    .btn-sm { padding: 10px 20px; font-size: 14px; }
+
+    /* ── Hero ───────────────────────────────────── */
+    #hero {
+      background: #07111f;
+      padding: 80px 0 72px;
+      border-bottom: 1px solid rgba(8,110,119,.25);
+      position: relative;
+      overflow: hidden;
+    }
+    #hero-canvas {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      pointer-events: none; z-index: 0;
+    }
+    .hero-aurora {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 15% 55%, rgba(8,110,119,.2) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 60% at 82% 28%, rgba(249,115,22,.10) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 55% 80%, rgba(8,110,119,.10) 0%, transparent 70%);
+      pointer-events: none; z-index: 0;
+    }
+    #hero .container { position: relative; z-index: 1; }
+    .hero-inner { text-align: center; max-width: 780px; margin: 0 auto; }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(8,110,119,.25); color: #5ecfdb;
+      border: 1px solid rgba(94,207,219,.25);
+      font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+      padding: 6px 18px; border-radius: 100px; margin-bottom: 24px;
+    }
+    .hero-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(34px, 5vw, 58px);
+      font-weight: 800; line-height: 1.08;
+      color: #ffffff; letter-spacing: -.025em;
+      margin-bottom: 20px;
+    }
+    .hero-title .hl-orange { color: var(--orange); }
+    .hero-sub {
+      font-size: 18px; color: rgba(255,255,255,.6); line-height: 1.65;
+      max-width: 600px; margin: 0 auto 36px;
+    }
+    .hero-ctas {
+      display: flex; align-items: center; justify-content: center;
+      gap: 14px; flex-wrap: wrap; margin-bottom: 52px;
+    }
+    #hero .btn-secondary {
+      color: rgba(255,255,255,.85);
+      border-color: rgba(255,255,255,.25);
+    }
+    #hero .btn-secondary:hover {
+      background: rgba(255,255,255,.08);
+      border-color: rgba(255,255,255,.45);
+    }
+    .stats-bar {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 1px; background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.08); border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .stat-item {
+      background: rgba(255,255,255,.04); text-align: center;
+      padding: 22px 16px;
+    }
+    .stat-num {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(18px, 2.5vw, 28px); font-weight: 800;
+      color: #5ecfdb; line-height: 1.1; margin-bottom: 4px;
+    }
+    .stat-label { font-size: 12px; color: rgba(255,255,255,.5); font-weight: 600; line-height: 1.4; }
+
+    /* ── Problems ───────────────────────────────── */
+    #problems { background: var(--bg); }
+    .problems-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 20px; margin-top: 8px;
+    }
+    .problem-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 28px 24px;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .problem-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .problem-icon {
+      width: 44px; height: 44px; border-radius: var(--radius);
+      background: var(--purple-lt); display: flex; align-items: center; justify-content: center;
+      margin-bottom: 16px; flex-shrink: 0;
+    }
+    .problem-icon svg { width: 22px; height: 22px; stroke: var(--purple); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .problem-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 16px; font-weight: 700; color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .problem-desc { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+    /* ── What we do / Features ─────────────────── */
+    #features { background: var(--surface); }
+    .features-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 24px; margin-top: 8px;
+    }
+    .feature-card {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 32px 28px;
+      display: flex; flex-direction: column; gap: 0;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .feature-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .feature-icon {
+      width: 52px; height: 52px; border-radius: var(--radius);
+      background: var(--purple-lt);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px; flex-shrink: 0;
+    }
+    .feature-icon svg { width: 26px; height: 26px; stroke: var(--purple); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .feature-name {
+      font-family: 'Poppins', sans-serif;
+      font-size: 19px; font-weight: 800; color: var(--navy);
+      margin-bottom: 10px; line-height: 1.2;
+    }
+    .feature-desc { font-size: 15px; color: var(--muted); line-height: 1.65; }
+
+    /* ── Content Types grid ─────────────────────── */
+    #content-types { background: var(--bg); }
+    .content-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 16px; margin-top: 8px;
+    }
+    .content-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 24px 22px;
+      display: flex; align-items: flex-start; gap: 14px;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .content-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+    .content-num {
+      font-family: 'Poppins', sans-serif;
+      font-size: 28px; font-weight: 800;
+      color: var(--purple-lt); letter-spacing: -.03em;
+      line-height: 1; flex-shrink: 0; min-width: 32px;
+    }
+    .content-card-body {}
+    .content-card-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 15px; font-weight: 700; color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .content-card-desc { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+    /* ── Pricing ────────────────────────────────── */
+    #pricing { background: var(--surface); }
+    .pricing-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 20px; margin-top: 8px; align-items: stretch;
+    }
+    .pricing-card {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 36px 28px;
+      display: flex; flex-direction: column; gap: 0;
+      position: relative;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .pricing-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .pricing-card--featured {
+      background: var(--purple);
+      border-color: var(--purple);
+    }
+    .pricing-badge {
+      position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+      background: var(--orange); color: #fff;
+      font-family: 'Poppins', sans-serif; font-size: 11px; font-weight: 700;
+      letter-spacing: .08em; text-transform: uppercase;
+      padding: 4px 16px; border-radius: 100px;
+      white-space: nowrap;
+    }
+    .pricing-tag {
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--purple); margin-bottom: 10px;
+    }
+    .pricing-tag--white { color: rgba(255,255,255,.7); }
+    .pricing-name {
+      font-family: 'Poppins', sans-serif;
+      font-size: 22px; font-weight: 800; color: var(--navy);
+      margin-bottom: 6px; line-height: 1.2;
+    }
+    .pricing-name--white { color: #fff; }
+    .pricing-price {
+      font-family: 'Poppins', sans-serif;
+      font-size: 42px; font-weight: 900; color: var(--navy);
+      line-height: 1; margin-bottom: 4px;
+    }
+    .pricing-price span { font-size: 14px; font-weight: 600; color: var(--muted); }
+    .pricing-price--white { color: #fff; }
+    .pricing-price--white span { color: rgba(255,255,255,.55); }
+    .pricing-ideal {
+      font-size: 13px; color: var(--muted); line-height: 1.5;
+      margin-bottom: 24px; font-style: italic;
+    }
+    .pricing-ideal--white { color: rgba(255,255,255,.55); }
+    .pricing-divider {
+      height: 1px; background: var(--border); margin-bottom: 20px;
+    }
+    .pricing-divider--white { background: rgba(255,255,255,.15); }
+    .pricing-list {
+      list-style: none; display: flex; flex-direction: column; gap: 10px;
+      margin-bottom: 32px; flex: 1;
+    }
+    .pricing-list li {
+      font-size: 14px; color: var(--slate);
+      padding-left: 22px; position: relative; line-height: 1.5;
+    }
+    .pricing-list li::before {
+      content: '';
+      position: absolute; left: 0; top: 6px;
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--purple-lt);
+      border: 2px solid var(--purple);
+    }
+    .pricing-list--white li { color: rgba(255,255,255,.85); }
+    .pricing-list--white li::before {
+      background: rgba(255,255,255,.1);
+      border-color: rgba(255,255,255,.5);
+    }
+    .pricing-cta { width: 100%; margin-top: auto; justify-content: center; }
+    .btn-white {
+      background: #fff; color: var(--purple);
+      padding: 13px 28px; font-size: 15px;
+    }
+    .btn-white:hover { background: var(--purple-lt); transform: translateY(-2px); }
+    .pricing-note {
+      margin-top: 24px; padding: 16px 20px;
+      background: var(--purple-lt); border: 1px solid rgba(8,110,119,.15);
+      border-radius: var(--radius); text-align: center;
+      font-size: 14px; color: var(--purple); font-weight: 600;
+    }
+
+    /* ── Social Proof / Why it matters ─────────── */
+    #why-matters {
+      background: #07111f;
+      position: relative; overflow: hidden;
+    }
+    .why-aurora {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 20% 50%, rgba(8,110,119,.15) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 50% at 80% 50%, rgba(249,115,22,.07) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    #why-matters .container { position: relative; z-index: 1; }
+    #why-matters .eyebrow { color: rgba(255,255,255,.35); }
+    #why-matters .section-title { color: #fff; }
+    #why-matters .section-sub { color: rgba(255,255,255,.45); }
+    .why-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 20px; margin-top: 8px;
+    }
+    .why-card {
+      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.07);
+      border-radius: var(--radius-lg); padding: 28px 24px;
+      transition: border-color var(--transition), background var(--transition);
+    }
+    .why-card:hover { background: rgba(8,110,119,.10); border-color: rgba(8,110,119,.4); }
+    .why-stat {
+      font-family: 'Poppins', sans-serif;
+      font-size: 44px; font-weight: 900; color: #5ecfdb;
+      line-height: 1; margin-bottom: 12px;
+    }
+    .why-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 16px; font-weight: 700; color: #fff;
+      margin-bottom: 8px;
+    }
+    .why-desc { font-size: 14px; color: rgba(255,255,255,.42); line-height: 1.6; }
+
+    /* ── FAQ ────────────────────────────────────── */
+    #faq { background: var(--bg); }
+    .faq-list { max-width: 740px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+    .faq-item {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); overflow: hidden;
+    }
+    .faq-question {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 20px 24px; background: none; border: none; cursor: pointer; text-align: left;
+      font-family: 'Poppins', sans-serif; font-size: 15px; font-weight: 700; color: var(--navy);
+      transition: color var(--transition);
+    }
+    .faq-question:hover { color: var(--purple); }
+    .faq-question.open { color: var(--purple); }
+    .faq-icon {
+      width: 24px; height: 24px; border-radius: 50%;
+      background: var(--purple-lt); flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      transition: background var(--transition), transform var(--transition);
+    }
+    .faq-question.open .faq-icon { background: var(--purple); transform: rotate(45deg); }
+    .faq-icon svg { width: 14px; height: 14px; stroke: var(--purple); stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; transition: stroke var(--transition); }
+    .faq-question.open .faq-icon svg { stroke: #fff; }
+    .faq-answer {
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+    }
+    .faq-answer.open { max-height: 300px; }
+    .faq-answer-inner {
+      padding: 0 24px 20px; font-size: 15px; color: var(--slate); line-height: 1.7;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+
+    /* ── Contact ────────────────────────────────── */
+    #contact { background: #07111f; position: relative; overflow: hidden; }
+    .contact-aurora {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 55% 55% at 10% 50%, rgba(8,110,119,.18) 0%, transparent 65%),
+        radial-gradient(ellipse 45% 45% at 90% 40%, rgba(8,110,119,.10) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    #contact .container { position: relative; z-index: 1; }
+    #contact .eyebrow { color: rgba(255,255,255,.35); }
+    #contact .section-title { color: #fff; }
+    #contact .section-sub { color: rgba(255,255,255,.45); }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1.5fr;
+      gap: 56px; align-items: start;
+    }
+    .contact-info-cards { display: flex; flex-direction: column; gap: 16px; }
+    .contact-info-card {
+      display: flex; align-items: flex-start; gap: 16px;
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius-lg); padding: 20px;
+    }
+    .contact-info-icon {
+      width: 44px; height: 44px; border-radius: var(--radius);
+      background: rgba(8,110,119,.25);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .contact-info-icon svg {
+      width: 20px; height: 20px;
+      stroke: #5ecfdb; stroke-width: 2; fill: none;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+    .contact-info-label { font-size: 12px; color: rgba(255,255,255,.35); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 3px; }
+    .contact-info-value { font-size: 15px; color: #fff; font-weight: 600; }
+
+    /* form */
+    .contact-form-wrap {
+      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.09);
+      border-radius: var(--radius-lg); padding: 36px 32px;
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .field label { font-size: 13px; font-weight: 600; color: rgba(255,255,255,.55); }
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%; min-width: 0;
+      font-family: 'Open Sans', sans-serif; font-size: 15px;
+      padding: 11px 14px; border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius); background: rgba(255,255,255,.06); color: #fff;
+      transition: border-color var(--transition), box-shadow var(--transition);
+      outline: none;
+    }
+    .field input::placeholder,
+    .field textarea::placeholder { color: rgba(255,255,255,.25); }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 3px rgba(8,110,119,.25);
+    }
+    .field select option { background: #0F172A; color: #fff; }
+    .field textarea { resize: vertical; min-height: 100px; }
+    .form-submit { width: 100%; margin-top: 4px; }
+    .form-submit .btn-primary { width: 100%; padding: 14px; font-size: 16px; }
+    .form-message {
+      margin-top: 12px; padding: 12px 16px;
+      border-radius: var(--radius); font-size: 14px; font-weight: 600;
+      display: none;
+    }
+    .form-message.success { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; display: block; }
+    .form-message.error { background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; display: block; }
+    .spinner {
+      display: inline-block; width: 16px; height: 16px;
+      border: 2px solid rgba(255,255,255,.4); border-top-color: #fff;
+      border-radius: 50%; animation: spin .7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Footer ─────────────────────────────────── */
+    #footer { background: #020617; color: #94a3b8; padding: 64px 0 32px; }
+    .footer-grid {
+      display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 40px; margin-bottom: 48px;
+    }
+    .footer-logo { margin-bottom: 16px; }
+    .footer-logo img { height: 36px; width: auto; }
+    .footer-tagline { font-size: 14px; line-height: 1.65; color: #64748b; max-width: 220px; }
+    .footer-col-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px; font-weight: 700; color: #e2e8f0;
+      text-transform: uppercase; letter-spacing: .08em;
+      margin-bottom: 18px;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a {
+      font-size: 14px; color: #64748b;
+      transition: color var(--transition);
+    }
+    .footer-links a:hover { color: #fff; }
+    .footer-contact-items { display: flex; flex-direction: column; gap: 10px; }
+    .footer-contact-item { font-size: 14px; color: #64748b; display: flex; align-items: center; gap: 8px; }
+    .footer-contact-item svg { width: 15px; height: 15px; stroke: #086E77; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+    .footer-bottom {
+      border-top: 1px solid #1e293b; padding-top: 28px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 16px;
+    }
+    .footer-copy { font-size: 13px; color: #475569; }
+    .footer-socials { display: flex; align-items: center; gap: 12px; }
+    .footer-social {
+      width: 36px; height: 36px; border-radius: var(--radius);
+      background: #1e293b; border: 1px solid #334155;
+      display: flex; align-items: center; justify-content: center;
+      transition: background var(--transition), border-color var(--transition);
+    }
+    .footer-social:hover { background: var(--purple); border-color: var(--purple); }
+    .footer-social svg { width: 16px; height: 16px; stroke: #94a3b8; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; transition: stroke var(--transition); }
+    .footer-social:hover svg { stroke: #fff; }
+
+    /* ── Responsive 960px ───────────────────────── */
+    @media (max-width: 960px) {
+      section { padding: 64px 0; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .btn-nav-cta { display: none; }
+      .stats-bar { grid-template-columns: repeat(2, 1fr); }
+      .problems-grid { grid-template-columns: repeat(2, 1fr); }
+      .features-grid { grid-template-columns: 1fr; }
+      .content-grid { grid-template-columns: repeat(2, 1fr); }
+      .pricing-grid { grid-template-columns: 1fr; max-width: 480px; margin-left: auto; margin-right: auto; }
+      .why-grid { grid-template-columns: 1fr; max-width: 540px; margin-left: auto; margin-right: auto; }
+      .contact-grid { grid-template-columns: 1fr; gap: 36px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+
+    /* ── Responsive 640px ───────────────────────── */
+    @media (max-width: 640px) {
+      section { padding: 52px 0; }
+      .hero-ctas { flex-direction: column; align-items: stretch; }
+      .hero-ctas .btn { text-align: center; justify-content: center; }
+      .stats-bar { grid-template-columns: repeat(2, 1fr); }
+      .problems-grid { grid-template-columns: 1fr; }
+      .content-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════════════ -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="logo/TA1.png" alt="TechAdvisor" style="height:44px;width:auto;max-width:none;" />
+      </a>
+
+      <ul class="nav-links">
+        <li>
+          <a href="sitios-web.html">
+            <span data-es>Páginas Web</span>
+            <span data-en>Websites</span>
+          </a>
+        </li>
+        <li>
+          <a href="redes-sociales.html" class="active">
+            <span data-es>Redes Sociales</span>
+            <span data-en>Social Media</span>
+          </a>
+        </li>
+        <li><a href="software.html">Software &amp; CRM</a></li>
+        <li>
+          <a href="eventos.html">
+            <span data-es>TechAdvisor Academy</span>
+            <span data-en>Events</span>
+          </a>
+        </li>
+        <li>
+          <a href="index.html#about">
+            <span data-es>Nosotros</span>
+            <span data-en>About</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="nav-right">
+        <button class="lang-toggle" id="langToggle" aria-label="Toggle language">EN</button>
+        <a href="#contact" class="btn-nav-cta">
+          <span data-es>Hablar con un Asesor</span>
+          <span data-en>Talk to an Advisor</span>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="sitios-web.html" class="mobile-nav-link">
+      <span data-es>Páginas Web</span>
+      <span data-en>Websites</span>
+    </a>
+    <a href="redes-sociales.html" class="mobile-nav-link">
+      <span data-es>Redes Sociales</span>
+      <span data-en>Social Media</span>
+    </a>
+    <a href="software.html" class="mobile-nav-link">Software &amp; CRM</a>
+    <a href="eventos.html" class="mobile-nav-link">
+      <span data-es>TechAdvisor Academy</span>
+      <span data-en>Events</span>
+    </a>
+    <div class="mobile-menu-actions">
+      <a href="#contact" class="btn btn-primary btn-sm">
+        <span data-es>Hablar con un Asesor</span>
+        <span data-en>Talk to an Advisor</span>
+      </a>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ══════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════ -->
+<section id="hero">
+  <canvas id="hero-canvas" aria-hidden="true"></canvas>
+  <div class="hero-aurora" aria-hidden="true"></div>
+  <div class="container">
+    <div class="hero-inner fade-up">
+
+      <div class="hero-tag">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+          <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+        </svg>
+        <span data-es>Redes Sociales para Contratistas</span>
+        <span data-en>Social Media for Contractors</span>
+      </div>
+
+      <h1 class="hero-title">
+        <span data-es>Tus redes trabajando<br><span class="hl-orange">mientras tú trabajas.</span></span>
+        <span data-en>Your social media working<br><span class="hl-orange">while you work.</span></span>
+      </h1>
+
+      <p class="hero-sub">
+        <span data-es>Creamos y publicamos contenido profesional para tu empresa semana tras semana, sin que tengas que preocuparte por nada.</span>
+        <span data-en>We create and publish professional content for your business week after week — worry-free.</span>
+      </p>
+
+      <div class="hero-ctas">
+        <a href="#pricing" class="btn btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+          <span data-es>Ver planes</span>
+          <span data-en>View plans</span>
+        </a>
+        <a href="#contact" class="btn btn-secondary">
+          <span data-es>Hablar con un asesor</span>
+          <span data-en>Talk to an advisor</span>
+        </a>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat-item">
+          <div class="stat-num">4–8</div>
+          <div class="stat-label">
+            <span data-es>posts/semana</span>
+            <span data-en>posts/week</span>
+          </div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">IG + FB</div>
+          <div class="stat-label">Instagram + Facebook</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">
+            <span data-es>Diseño</span>
+            <span data-en>Pro</span>
+          </div>
+          <div class="stat-label">
+            <span data-es>profesional</span>
+            <span data-en>design</span>
+          </div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">
+            <span data-es>Reporte</span>
+            <span data-en>Monthly</span>
+          </div>
+          <div class="stat-label">
+            <span data-es>mensual</span>
+            <span data-en>reports</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     PROBLEMS
+══════════════════════════════════════════════ -->
+<section id="problems">
+  <div class="container">
+    <div class="text-center fade-up">
+      <span class="eyebrow">
+        <span data-es>El problema</span>
+        <span data-en>The problem</span>
+      </span>
+      <h2 class="section-title">
+        <span data-es>Los contratistas exitosos no tienen<br>tiempo para <span class="hl">hacer contenido</span></span>
+        <span data-en>Successful contractors don't have time<br>to <span class="hl">create content</span></span>
+      </h2>
+      <p class="section-sub">
+        <span data-es>Y la inconsistencia en redes sociales le cuesta clientes a tu negocio, aunque no lo veas directamente.</span>
+        <span data-en>And inconsistency on social media costs your business clients, even if you don't see it directly.</span>
+      </p>
+    </div>
+
+    <div class="problems-grid">
+
+      <div class="problem-card fade-up">
+        <div class="problem-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <div class="problem-title">
+          <span data-es>Publicas de vez en cuando</span>
+          <span data-en>You post now and then</span>
+        </div>
+        <p class="problem-desc">
+          <span data-es>La inconsistencia en redes equivale a ser invisible para tus clientes. Si no apareces regularmente, no existes.</span>
+          <span data-en>Inconsistency on social media equals being invisible to your clients. If you don't show up regularly, you don't exist.</span>
+        </p>
+      </div>
+
+      <div class="problem-card fade-up">
+        <div class="problem-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+        <div class="problem-title">
+          <span data-es>No sabes qué publicar</span>
+          <span data-en>You don't know what to post</span>
+        </div>
+        <p class="problem-desc">
+          <span data-es>Fotos de trabajos solas no funcionan. Hace falta estrategia, captions correctos y consistencia visual para generar confianza.</span>
+          <span data-en>Job photos alone don't work. You need strategy, the right captions, and visual consistency to build trust.</span>
+        </p>
+      </div>
+
+      <div class="problem-card fade-up">
+        <div class="problem-icon">
+          <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        </div>
+        <div class="problem-title">
+          <span data-es>Tu competencia está activa</span>
+          <span data-en>Your competition is active</span>
+        </div>
+        <p class="problem-desc">
+          <span data-es>Mientras tú no publicas, otro contratista está captando esa atención. El homeowner que te buscó ayer ya encontró a alguien más.</span>
+          <span data-en>While you're not posting, another contractor is capturing that attention. The homeowner who searched for you yesterday already found someone else.</span>
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     WHAT WE HANDLE / FEATURES
+══════════════════════════════════════════════ -->
+<section id="features">
+  <div class="container">
+    <div class="text-center fade-up">
+      <span class="eyebrow">
+        <span data-es>Lo que manejamos por ti</span>
+        <span data-en>What we handle for you</span>
+      </span>
+      <h2 class="section-title">
+        <span data-es>Tu presencia digital, <span class="hl">completa</span></span>
+        <span data-en>Your digital presence, <span class="hl">complete</span></span>
+      </h2>
+      <p class="section-sub">
+        <span data-es>Desde la idea hasta el post publicado, nosotros nos encargamos de todo para que tú solo te preocupes de los trabajos.</span>
+        <span data-en>From the idea to the published post, we handle everything so you only have to worry about the jobs.</span>
+      </p>
+    </div>
+
+    <div class="features-grid">
+
+      <div class="feature-card fade-up">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <div class="feature-name">
+          <span data-es>Creación de contenido</span>
+          <span data-en>Content creation</span>
+        </div>
+        <p class="feature-desc">
+          <span data-es>Guiones, captions y diseños hechos específicamente para contratistas. Sabemos hablarle al homeowner que contrata servicios de construcción, roofing o remodelación.</span>
+          <span data-en>Scripts, captions, and designs made specifically for contractors. We know how to speak to the homeowner who hires construction, roofing, or remodeling services.</span>
+        </p>
+      </div>
+
+      <div class="feature-card fade-up">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        </div>
+        <div class="feature-name">
+          <span data-es>Diseño visual de marca</span>
+          <span data-en>Visual brand design</span>
+        </div>
+        <p class="feature-desc">
+          <span data-es>Posts, stories y reels con tu marca, colores y estilo. Cada publicación refuerza quién eres y por qué eres la opción confiable en tu área.</span>
+          <span data-en>Posts, stories, and reels with your brand, colors, and style. Every publication reinforces who you are and why you're the trusted option in your area.</span>
+        </p>
+      </div>
+
+      <div class="feature-card fade-up">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </div>
+        <div class="feature-name">
+          <span data-es>Publicación y calendario</span>
+          <span data-en>Scheduling and calendar</span>
+        </div>
+        <p class="feature-desc">
+          <span data-es>Todo programado y publicado en los mejores horarios para tu audiencia. Sin que tengas que recordarlo o hacerlo tú. Consistencia garantizada semana a semana.</span>
+          <span data-en>Everything scheduled and published at the best times for your audience. No need for you to remember or do it yourself. Guaranteed consistency week after week.</span>
+        </p>
+      </div>
+
+      <div class="feature-card fade-up">
+        <div class="feature-icon">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        </div>
+        <div class="feature-name">
+          <span data-es>Analítica mensual</span>
+          <span data-en>Monthly analytics</span>
+        </div>
+        <p class="feature-desc">
+          <span data-es>Reporte claro con alcance, interacciones y crecimiento de seguidores. Sabes exactamente qué está funcionando y cómo evoluciona tu presencia digital cada mes.</span>
+          <span data-en>Clear report with reach, interactions, and follower growth. You know exactly what's working and how your digital presence evolves each month.</span>
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     CONTENT TYPES
+══════════════════════════════════════════════ -->
+<section id="content-types">
+  <div class="container">
+    <div class="text-center fade-up">
+      <span class="eyebrow">
+        <span data-es>Tipos de contenido</span>
+        <span data-en>Content types</span>
+      </span>
+      <h2 class="section-title">
+        <span data-es>Contenido que <span class="hl">convierte</span></span>
+        <span data-en>Content that <span class="hl">converts</span></span>
+      </h2>
+      <p class="section-sub">
+        <span data-es>No publicamos por publicar. Cada tipo de contenido cumple una función: generar confianza, educar o activar al prospecto.</span>
+        <span data-en>We don't post just to post. Each type of content serves a purpose: build trust, educate, or activate the prospect.</span>
+      </p>
+    </div>
+
+    <div class="content-grid">
+
+      <div class="content-card fade-up">
+        <div class="content-num">01</div>
+        <div class="content-card-body">
+          <div class="content-card-title">
+            <span data-es>Antes y después de tus proyectos</span>
+            <span data-en>Before and after your projects</span>
+          </div>
+          <p class="content-card-desc">
+            <span data-es>El formato más efectivo para contratistas. Muestra transformaciones reales que prueban tu calidad sin decir una palabra.</span>
+            <span data-en>The most effective format for contractors. Show real transformations that prove your quality without saying a word.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="content-card fade-up">
+        <div class="content-num">02</div>
+        <div class="content-card-body">
+          <div class="content-card-title">
+            <span data-es>Tips de mantenimiento para homeowners</span>
+            <span data-en>Maintenance tips for homeowners</span>
+          </div>
+          <p class="content-card-desc">
+            <span data-es>Contenido educativo que posiciona a tu empresa como experta y genera confianza antes de que el prospecto llame.</span>
+            <span data-en>Educational content that positions your company as an expert and builds trust before the prospect calls.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="content-card fade-up">
+        <div class="content-num">03</div>
+        <div class="content-card-body">
+          <div class="content-card-title">
+            <span data-es>Casos de clientes satisfechos</span>
+            <span data-en>Satisfied customer stories</span>
+          </div>
+          <p class="content-card-desc">
+            <span data-es>Testimonios reales en formato visual. La prueba social más poderosa que existe para contratistas en Houston.</span>
+            <span data-en>Real testimonials in visual format. The most powerful social proof that exists for contractors in Houston.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="content-card fade-up">
+        <div class="content-num">04</div>
+        <div class="content-card-body">
+          <div class="content-card-title">
+            <span data-es>Educación sobre seguros y daños</span>
+            <span data-en>Education on insurance and damage</span>
+          </div>
+          <p class="content-card-desc">
+            <span data-es>Explica el proceso de claims, qué cubre el seguro y cuándo llamar. Genera leads calificados que ya entienden el proceso.</span>
+            <span data-en>Explain the claims process, what insurance covers, and when to call. Generates qualified leads who already understand the process.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="content-card fade-up">
+        <div class="content-num">05</div>
+        <div class="content-card-body">
+          <div class="content-card-title">
+            <span data-es>Presentación del equipo</span>
+            <span data-en>Team introduction</span>
+          </div>
+          <p class="content-card-desc">
+            <span data-es>Las personas compran a personas. Mostrar a tu equipo humaniza la marca y diferencia tu empresa de la competencia anónima.</span>
+            <span data-en>People buy from people. Showing your team humanizes the brand and differentiates your company from anonymous competition.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="content-card fade-up">
+        <div class="content-num">06</div>
+        <div class="content-card-body">
+          <div class="content-card-title">
+            <span data-es>Ofertas y promociones especiales</span>
+            <span data-en>Special offers and promotions</span>
+          </div>
+          <p class="content-card-desc">
+            <span data-es>Inspecciones gratis, descuentos de temporada o paquetes especiales. Contenido de acción directa que activa prospectos listos para comprar.</span>
+            <span data-en>Free inspections, seasonal discounts, or special packages. Direct action content that activates prospects ready to buy.</span>
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     PRICING
+══════════════════════════════════════════════ -->
+<section id="pricing">
+  <div class="container">
+    <div class="text-center fade-up">
+      <span class="eyebrow">
+        <span data-es>Planes y precios</span>
+        <span data-en>Plans and pricing</span>
+      </span>
+      <h2 class="section-title">
+        <span data-es>Elige el plan <span class="hl">adecuado para ti</span></span>
+        <span data-en>Choose the <span class="hl">right plan for you</span></span>
+      </h2>
+      <p class="section-sub">
+        <span data-es>Sin contratos anuales, sin letras pequeñas. Cancela cuando quieras con 15 días de aviso.</span>
+        <span data-en>No annual contracts, no fine print. Cancel anytime with 15 days notice.</span>
+      </p>
+    </div>
+
+    <div class="pricing-grid fade-up">
+
+      <!-- Plan Basico -->
+      <div class="pricing-card">
+        <div class="pricing-tag">
+          <span data-es>Básico</span>
+          <span data-en>Basic</span>
+        </div>
+        <div class="pricing-name">
+          <span data-es>Básico</span>
+          <span data-en>Basic</span>
+        </div>
+        <div class="pricing-price">$200<span>/mes</span></div>
+        <p class="pricing-ideal">
+          <span data-es>Ideal para: presencia básica y consistente en redes</span>
+          <span data-en>Ideal for: basic and consistent social media presence</span>
+        </p>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-list">
+          <li>
+            <span data-es>Instagram O Facebook (1 plataforma)</span>
+            <span data-en>Instagram OR Facebook (1 platform)</span>
+          </li>
+          <li>
+            <span data-es>4 posts por semana</span>
+            <span data-en>4 posts per week</span>
+          </li>
+          <li>
+            <span data-es>Diseño profesional con tu marca</span>
+            <span data-en>Professional design with your brand</span>
+          </li>
+          <li>
+            <span data-es>Captions bilingüe (ES + EN)</span>
+            <span data-en>Bilingual captions (ES + EN)</span>
+          </li>
+          <li>
+            <span data-es>Calendario de publicaciones</span>
+            <span data-en>Publication calendar</span>
+          </li>
+        </ul>
+        <a href="#contact" class="btn btn-secondary pricing-cta">
+          <span data-es>Empezar ahora</span>
+          <span data-en>Get started</span>
+        </a>
+      </div>
+
+      <!-- Plan Estandar (featured) -->
+      <div class="pricing-card pricing-card--featured">
+        <div class="pricing-badge">
+          <span data-es>Recomendado</span>
+          <span data-en>Recommended</span>
+        </div>
+        <div class="pricing-tag pricing-tag--white">
+          <span data-es>Estándar</span>
+          <span data-en>Standard</span>
+        </div>
+        <div class="pricing-name pricing-name--white">
+          <span data-es>Estándar</span>
+          <span data-en>Standard</span>
+        </div>
+        <div class="pricing-price pricing-price--white">$400<span>/mes</span></div>
+        <p class="pricing-ideal pricing-ideal--white">
+          <span data-es>Ideal para: empresa que quiere crecer y generar leads</span>
+          <span data-en>Ideal for: business that wants to grow and generate leads</span>
+        </p>
+        <div class="pricing-divider pricing-divider--white"></div>
+        <ul class="pricing-list pricing-list--white">
+          <li>
+            <span data-es>Instagram + Facebook (2 plataformas)</span>
+            <span data-en>Instagram + Facebook (2 platforms)</span>
+          </li>
+          <li>
+            <span data-es>6 posts por semana + stories</span>
+            <span data-en>6 posts per week + stories</span>
+          </li>
+          <li>
+            <span data-es>Diseño premium con tu marca</span>
+            <span data-en>Premium design with your brand</span>
+          </li>
+          <li>
+            <span data-es>Estrategia de contenido mensual</span>
+            <span data-en>Monthly content strategy</span>
+          </li>
+          <li>
+            <span data-es>Captions bilingüe (ES + EN)</span>
+            <span data-en>Bilingual captions (ES + EN)</span>
+          </li>
+          <li>
+            <span data-es>Revisión previa a publicación</span>
+            <span data-en>Pre-publication review</span>
+          </li>
+          <li>
+            <span data-es>Reporte mensual de resultados</span>
+            <span data-en>Monthly results report</span>
+          </li>
+        </ul>
+        <a href="#contact" class="btn btn-white pricing-cta">
+          <span data-es>Empezar ahora</span>
+          <span data-en>Get started</span>
+        </a>
+      </div>
+
+      <!-- Plan Premium -->
+      <div class="pricing-card">
+        <div class="pricing-tag">
+          <span data-es>Premium</span>
+          <span data-en>Premium</span>
+        </div>
+        <div class="pricing-name">Premium</div>
+        <div class="pricing-price">$700<span>/mes</span></div>
+        <p class="pricing-ideal">
+          <span data-es>Ideal para: empresa en modo escala con operación activa</span>
+          <span data-en>Ideal for: scaling business with active operations</span>
+        </p>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-list">
+          <li>
+            <span data-es>Instagram + Facebook + TikTok</span>
+            <span data-en>Instagram + Facebook + TikTok</span>
+          </li>
+          <li>
+            <span data-es>8 posts por semana + stories + 2 reels/mes</span>
+            <span data-en>8 posts per week + stories + 2 reels/month</span>
+          </li>
+          <li>
+            <span data-es>Diseño premium, estrategia completa</span>
+            <span data-en>Premium design, full strategy</span>
+          </li>
+          <li>
+            <span data-es>Revisión previa a publicación</span>
+            <span data-en>Pre-publication review</span>
+          </li>
+          <li>
+            <span data-es>Gestión básica de mensajes directos</span>
+            <span data-en>Basic direct message management</span>
+          </li>
+          <li>
+            <span data-es>Sesión mensual de fotos de proyectos (Houston)</span>
+            <span data-en>Monthly project photo session (Houston)</span>
+          </li>
+          <li>
+            <span data-es>Reporte detallado mensual</span>
+            <span data-en>Detailed monthly report</span>
+          </li>
+        </ul>
+        <a href="#contact" class="btn btn-primary pricing-cta">
+          <span data-es>Empezar ahora</span>
+          <span data-en>Get started</span>
+        </a>
+      </div>
+
+    </div>
+
+    <div class="pricing-note fade-up" style="margin-top:32px; max-width:680px; margin-left:auto; margin-right:auto;">
+      <span data-es>Todos los planes incluyen contenido 100% en español e inglés.</span>
+      <span data-en>All plans include content 100% in Spanish and English.</span>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     WHY IT MATTERS
+══════════════════════════════════════════════ -->
+<section id="why-matters">
+  <div class="why-aurora" aria-hidden="true"></div>
+  <div class="container">
+    <div class="text-center fade-up">
+      <span class="eyebrow">
+        <span data-es>Por qué importa para contratistas</span>
+        <span data-en>Why it matters for contractors</span>
+      </span>
+      <h2 class="section-title">
+        <span data-es>Las redes no son opcional.<br>Son tu <span class="hl">primera impresión.</span></span>
+        <span data-en>Social media isn't optional.<br>It's your <span class="hl">first impression.</span></span>
+      </h2>
+      <p class="section-sub">
+        <span data-es>Antes de llamarte, antes de pedirte precio — tu prospecto ya te buscó en Instagram. Lo que encuentre ahí decide si te contacta o no.</span>
+        <span data-en>Before calling you, before asking for a quote — your prospect already searched for you on Instagram. What they find there decides whether they contact you or not.</span>
+      </p>
+    </div>
+
+    <div class="why-grid">
+
+      <div class="why-card fade-up">
+        <div class="why-stat">82%</div>
+        <div class="why-title">
+          <span data-es>De los homeowners revisa redes antes de contratar</span>
+          <span data-en>Of homeowners check social media before hiring</span>
+        </div>
+        <p class="why-desc">
+          <span data-es>La mayoría de tus futuros clientes ya te está evaluando en Instagram o Facebook antes de hacer el primer contacto.</span>
+          <span data-en>Most of your future clients are already evaluating you on Instagram or Facebook before making first contact.</span>
+        </p>
+      </div>
+
+      <div class="why-card fade-up">
+        <div class="why-stat">
+          <span data-es>Antes</span>
+          <span data-en>Before</span>
+        </div>
+        <div class="why-title">
+          <span data-es>La confianza se construye antes de la llamada</span>
+          <span data-en>Trust is built before the call</span>
+        </div>
+        <p class="why-desc">
+          <span data-es>Un perfil activo con trabajos reales, testimonios y contenido educativo hace que el prospecto llegue a ti casi decidido. Menos fricción, más cierres.</span>
+          <span data-en>An active profile with real work, testimonials, and educational content makes prospects come to you almost decided. Less friction, more closes.</span>
+        </p>
+      </div>
+
+      <div class="why-card fade-up">
+        <div class="why-stat">
+          <span data-es>+</span>
+          <span data-en>+</span>
+        </div>
+        <div class="why-title">
+          <span data-es>Un contratista activo se percibe como más profesional</span>
+          <span data-en>An active contractor is perceived as more professional</span>
+        </div>
+        <p class="why-desc">
+          <span data-es>La presencia digital activa y consistente proyecta profesionalismo y confiabilidad. Te diferencia de la competencia que opera en modo invisible.</span>
+          <span data-en>An active and consistent digital presence projects professionalism and reliability. It differentiates you from competition operating in invisible mode.</span>
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     FAQ
+══════════════════════════════════════════════ -->
+<section id="faq">
+  <div class="container">
+    <div class="text-center fade-up">
+      <span class="eyebrow">
+        <span data-es>Preguntas frecuentes</span>
+        <span data-en>Frequently asked questions</span>
+      </span>
+      <h2 class="section-title">
+        <span data-es>Lo que <span class="hl">siempre preguntan</span></span>
+        <span data-en>What they <span class="hl">always ask</span></span>
+      </h2>
+    </div>
+
+    <div class="faq-list fade-up">
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          <span>
+            <span data-es>¿Necesito darte acceso a mis redes sociales?</span>
+            <span data-en>Do I need to give you access to my social media?</span>
+          </span>
+          <div class="faq-icon">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </div>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <span data-es>Sí, necesitamos acceso de administrador para programar y publicar los posts. El acceso es seguro y puedes revocarlo en cualquier momento. Te explicamos el proceso paso a paso al inicio.</span>
+            <span data-en>Yes, we need administrator access to schedule and publish posts. Access is secure and you can revoke it at any time. We'll walk you through the process step by step at the start.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          <span>
+            <span data-es>¿Qué pasa si no tengo fotos de mis proyectos?</span>
+            <span data-en>What if I don't have photos of my projects?</span>
+          </span>
+          <div class="faq-icon">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </div>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <span data-es>Podemos trabajar con stock photos profesionales mientras consigues material propio. Además, en el plan Premium incluimos una sesión mensual de fotos de proyectos en Houston para que siempre tengas contenido fresco.</span>
+            <span data-en>We can work with professional stock photos while you gather your own material. In the Premium plan, we also include a monthly project photo session in Houston so you always have fresh content.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          <span>
+            <span data-es>¿Puedo aprobar los posts antes de que se publiquen?</span>
+            <span data-en>Can I approve posts before they're published?</span>
+          </span>
+          <div class="faq-icon">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </div>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <span data-es>Sí. En los planes Estándar y Premium tienes revisión previa a la publicación. Te enviamos el calendario de contenido con anticipación para que lo revises y apruebe. En el plan Básico la publicación es directa para mantener la consistencia.</span>
+            <span data-en>Yes. In the Standard and Premium plans you have pre-publication review. We send you the content calendar in advance for you to review and approve. In the Basic plan, publishing is direct to maintain consistency.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          <span>
+            <span data-es>¿El servicio incluye responder comentarios y mensajes?</span>
+            <span data-en>Does the service include responding to comments and messages?</span>
+          </span>
+          <div class="faq-icon">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </div>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <span data-es>El plan Premium incluye gestión básica de mensajes directos. Los planes Básico y Estándar se enfocan en la publicación de contenido. Para comentarios, te recomendamos responder tú mismo ya que el cliente valora la atención directa del dueño o equipo.</span>
+            <span data-en>The Premium plan includes basic direct message management. The Basic and Standard plans focus on content publishing. For comments, we recommend responding yourself as clients value direct attention from the owner or team.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          <span>
+            <span data-es>¿Puedo cancelar cuando quiera?</span>
+            <span data-en>Can I cancel whenever I want?</span>
+          </span>
+          <div class="faq-icon">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </div>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <span data-es>Sí, sin contratos anuales ni penalidades. Solo necesitamos 15 días de aviso antes de tu siguiente ciclo de facturación. Sin preguntas, sin complicaciones.</span>
+            <span data-en>Yes, no annual contracts or penalties. We only need 15 days notice before your next billing cycle. No questions, no hassle.</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     CONTACT
+══════════════════════════════════════════════ -->
+<section id="contact">
+  <div class="contact-aurora" aria-hidden="true"></div>
+  <div class="container">
+    <div class="text-center fade-up">
+      <span class="eyebrow">
+        <span data-es>Contacto</span>
+        <span data-en>Contact</span>
+      </span>
+      <h2 class="section-title">
+        <span data-es>Empecemos a <span class="hl">trabajar juntos</span></span>
+        <span data-en>Let's start <span class="hl">working together</span></span>
+      </h2>
+      <p class="section-sub">
+        <span data-es>Cuéntanos sobre tu empresa y te mostramos cómo podemos manejar tus redes desde la próxima semana.</span>
+        <span data-en>Tell us about your business and we'll show you how we can manage your social media starting next week.</span>
+      </p>
+    </div>
+
+    <div class="contact-grid" style="margin-top:8px;">
+
+      <div class="contact-info-cards fade-up">
+        <div class="contact-info-card">
+          <div class="contact-info-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1.27h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 9.09A16 16 0 0015 18l1.09-1.09a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <div>
+            <div class="contact-info-label">
+              <span data-es>Teléfono</span>
+              <span data-en>Phone</span>
+            </div>
+            <div class="contact-info-value">(832) 865-5743</div>
+          </div>
+        </div>
+
+        <div class="contact-info-card">
+          <div class="contact-info-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <div class="contact-info-label">Email</div>
+            <div class="contact-info-value">info@techadvisor.marketing</div>
+          </div>
+        </div>
+
+        <div class="contact-info-card">
+          <div class="contact-info-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </div>
+          <div>
+            <div class="contact-info-label">Instagram</div>
+            <div class="contact-info-value">@techadvisor.marketing</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-wrap fade-up">
+        <form id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="fname">
+                <span data-es>Nombre</span>
+                <span data-en>Name</span>
+              </label>
+              <input type="text" id="fname" name="name" placeholder="Juan García" required autocomplete="name" />
+            </div>
+            <div class="field">
+              <label for="fphone">
+                <span data-es>Teléfono</span>
+                <span data-en>Phone</span>
+              </label>
+              <input type="tel" id="fphone" name="phone" placeholder="(832) 000-0000" required autocomplete="tel" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="femail">Email</label>
+            <input type="email" id="femail" name="email" placeholder="juan@empresa.com" required autocomplete="email" />
+          </div>
+          <div class="field">
+            <label for="fservice">
+              <span data-es>¿Qué plan te interesa?</span>
+              <span data-en>Which plan interests you?</span>
+            </label>
+            <select id="fservice" name="service" required>
+              <option value="redes-sociales" selected>
+                <span data-es>Redes Sociales — Estándar $400/mes</span>
+                <span data-en>Social Media — Standard $400/mo</span>
+              </option>
+              <option value="redes-basico">
+                <span data-es>Redes Sociales — Básico $200/mes</span>
+                <span data-en>Social Media — Basic $200/mo</span>
+              </option>
+              <option value="redes-premium">
+                <span data-es>Redes Sociales — Premium $700/mes</span>
+                <span data-en>Social Media — Premium $700/mo</span>
+              </option>
+              <option value="redes-consulta">
+                <span data-es>Quiero más información / más opciones</span>
+                <span data-en>I want more information / options</span>
+              </option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fmessage">
+              <span data-es>Mensaje (opcional)</span>
+              <span data-en>Message (optional)</span>
+            </label>
+            <textarea id="fmessage" name="message" placeholder="..."></textarea>
+          </div>
+          <div class="form-submit">
+            <button type="submit" class="btn btn-primary" id="submitBtn" style="width:100%;padding:14px;font-size:16px;">
+              <span data-es>Enviar mensaje</span>
+              <span data-en>Send message</span>
+            </button>
+          </div>
+          <div class="form-message" id="formMessage"></div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════ -->
+<footer id="footer">
+  <div class="container">
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <a href="index.html">
+            <img src="logo/TA1.png" alt="TechAdvisor" height="36" style="filter:brightness(0) invert(1);" />
+          </a>
+        </div>
+        <p class="footer-tagline">
+          <span data-es>Empresa de tecnología para contratistas hispanos. Websites, software, redes y eventos. Houston, TX.</span>
+          <span data-en>Technology company for Hispanic contractors. Websites, software, social media and events. Houston, TX.</span>
+        </p>
+      </div>
+
+      <div>
+        <div class="footer-col-title">
+          <span data-es>Servicios</span>
+          <span data-en>Services</span>
+        </div>
+        <ul class="footer-links">
+          <li>
+            <a href="sitios-web.html">
+              <span data-es>Páginas Web</span>
+              <span data-en>Websites</span>
+            </a>
+          </li>
+          <li>
+            <a href="redes-sociales.html">
+              <span data-es>Redes Sociales</span>
+              <span data-en>Social Media</span>
+            </a>
+          </li>
+          <li><a href="software.html">Software &amp; CRM</a></li>
+          <li>
+            <a href="eventos.html">
+              <span data-es>TechAdvisor Academy</span>
+              <span data-en>Events</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">
+          <span data-es>Empresa</span>
+          <span data-en>Company</span>
+        </div>
+        <ul class="footer-links">
+          <li>
+            <a href="index.html#about">
+              <span data-es>Nosotros</span>
+              <span data-en>About</span>
+            </a>
+          </li>
+          <li>
+            <a href="index.html#proof">
+              <span data-es>Casos de estudio</span>
+              <span data-en>Case Studies</span>
+            </a>
+          </li>
+          <li>
+            <a href="index.html#pillars">
+              <span data-es>Servicios</span>
+              <span data-en>Services</span>
+            </a>
+          </li>
+          <li>
+            <a href="#pricing">
+              <span data-es>Precios</span>
+              <span data-en>Pricing</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">
+          <span data-es>Contacto</span>
+          <span data-en>Contact</span>
+        </div>
+        <div class="footer-contact-items">
+          <div class="footer-contact-item">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1.27h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 9.09A16 16 0 0015 18l1.09-1.09a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            (832) 865-5743
+          </div>
+          <div class="footer-contact-item">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            info@techadvisor.marketing
+          </div>
+          <div class="footer-contact-item">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            @techadvisor.marketing
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-copy">
+        &copy; 2026 TechAdvisor.
+        <span data-es>Todos los derechos reservados.</span>
+        <span data-en>All rights reserved.</span>
+      </div>
+      <div class="footer-socials">
+        <a href="https://instagram.com/techadvisor.marketing" class="footer-social" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="#" class="footer-social" target="_blank" rel="noopener" aria-label="TikTok">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 104 4V4a5 5 0 005 5"/></svg>
+        </a>
+        <a href="mailto:info@techadvisor.marketing" class="footer-social" aria-label="Email">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+
+<!-- ══════════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════════ -->
+<script>
+  'use strict';
+
+  /* ── GHL Webhook ──────────────────────────── */
+  const GHL_WEBHOOK = 'https://services.leadconnectorhq.com/hooks/WC2Ux64nVCG0QO4VSYZT/webhook-trigger/cbf36c88-f50c-454e-b994-b403003d3c26';
+
+  /* ── Language Toggle ──────────────────────── */
+  (function() {
+    const htmlEl = document.documentElement;
+    const toggleBtn = document.getElementById('langToggle');
+    const STORAGE_KEY = 'ta_lang';
+
+    function setLang(lang) {
+      htmlEl.setAttribute('lang', lang);
+      toggleBtn.textContent = lang === 'es' ? 'EN' : 'ES';
+      localStorage.setItem(STORAGE_KEY, lang);
+    }
+
+    const saved = localStorage.getItem(STORAGE_KEY) || 'es';
+    setLang(saved);
+
+    toggleBtn.addEventListener('click', function() {
+      const current = htmlEl.getAttribute('lang');
+      setLang(current === 'es' ? 'en' : 'es');
+    });
+
+    const style = document.createElement('style');
+    style.textContent = `
+      html[lang="en"] [data-es] { display: none !important; }
+      html[lang="es"] [data-en] { display: none !important; }
+    `;
+    document.head.appendChild(style);
+  })();
+
+  /* ── Navbar scroll ────────────────────────── */
+  (function() {
+    const nav = document.getElementById('navbar');
+    function onScroll() {
+      nav.classList.toggle('scrolled', window.scrollY > 20);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+  })();
+
+  /* ── Hamburger / mobile menu ──────────────── */
+  (function() {
+    const btn = document.getElementById('hamburger');
+    const menu = document.getElementById('mobileMenu');
+
+    btn.addEventListener('click', function() {
+      const open = menu.classList.toggle('open');
+      btn.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open);
+    });
+
+    menu.querySelectorAll('a').forEach(function(link) {
+      link.addEventListener('click', function() {
+        menu.classList.remove('open');
+        btn.classList.remove('open');
+        btn.setAttribute('aria-expanded', false);
+      });
+    });
+  })();
+
+  /* ── Fade-up on scroll ────────────────────── */
+  (function() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const els = document.querySelectorAll('.fade-up');
+    const observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        } else {
+          entry.target.classList.remove('visible');
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(function(el) { observer.observe(el); });
+  })();
+
+  /* ── FAQ Accordion ────────────────────────── */
+  (function() {
+    document.querySelectorAll('.faq-question').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        const item = btn.closest('.faq-item');
+        const answer = item.querySelector('.faq-answer');
+        const isOpen = btn.classList.contains('open');
+
+        // Close all
+        document.querySelectorAll('.faq-question').forEach(function(b) {
+          b.classList.remove('open');
+          b.setAttribute('aria-expanded', false);
+          b.closest('.faq-item').querySelector('.faq-answer').classList.remove('open');
+        });
+
+        // Open clicked if it was closed
+        if (!isOpen) {
+          btn.classList.add('open');
+          btn.setAttribute('aria-expanded', true);
+          answer.classList.add('open');
+        }
+      });
+    });
+  })();
+
+  /* ── Contact Form ─────────────────────────── */
+  (function() {
+    const form = document.getElementById('contactForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const msgEl = document.getElementById('formMessage');
+    const htmlEl = document.documentElement;
+
+    if (!form) return;
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      if (submitBtn.disabled) return;
+
+      const lang = htmlEl.getAttribute('lang');
+
+      const data = {
+        name: form.name.value.trim(),
+        phone: form.phone.value.trim(),
+        email: form.email.value.trim(),
+        service: form.service.value,
+        message: form.message.value.trim(),
+        source: 'redes-sociales'
+      };
+
+      if (!data.name || !data.phone || !data.email || !data.service) {
+        msgEl.textContent = lang === 'es'
+          ? 'Por favor completa todos los campos requeridos.'
+          : 'Please complete all required fields.';
+        msgEl.className = 'form-message error';
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span class="spinner"></span>';
+      msgEl.className = 'form-message';
+      msgEl.textContent = '';
+
+      fetch(GHL_WEBHOOK, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      })
+      .then(function(res) {
+        if (!res.ok) throw new Error('Server error ' + res.status);
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = lang === 'es' ? 'Enviar mensaje' : 'Send message';
+        msgEl.textContent = lang === 'es'
+          ? 'Mensaje enviado. Te contactamos pronto.'
+          : 'Message sent. We\'ll be in touch soon.';
+        msgEl.className = 'form-message success';
+        form.reset();
+        form.service.value = 'redes-sociales';
+      })
+      .catch(function() {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = lang === 'es' ? 'Enviar mensaje' : 'Send message';
+        msgEl.textContent = lang === 'es'
+          ? 'Ocurrió un error. Inténtalo de nuevo o escríbenos directo.'
+          : 'An error occurred. Please try again or contact us directly.';
+        msgEl.className = 'form-message error';
+      });
+    });
+  })();
+
+  /* ── Hero Canvas Animation ─────────────────── */
+  (function() {
+    var canvas = document.getElementById('hero-canvas');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    var W, H, dots;
+
+    var DOT_COUNT = 55;
+    var MAX_DIST  = 140;
+    var SPEED     = 0.28;
+
+    function resize() {
+      W = canvas.width  = canvas.offsetWidth;
+      H = canvas.height = canvas.offsetHeight;
+    }
+
+    function makeDot() {
+      return {
+        x:  Math.random() * W,
+        y:  Math.random() * H,
+        vx: (Math.random() - 0.5) * SPEED,
+        vy: (Math.random() - 0.5) * SPEED,
+        r:  1.5 + Math.random() * 1.5
+      };
+    }
+
+    function init() {
+      resize();
+      dots = [];
+      for (var i = 0; i < DOT_COUNT; i++) dots.push(makeDot());
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+
+      for (var i = 0; i < dots.length; i++) {
+        var d = dots[i];
+        d.x += d.vx; d.y += d.vy;
+        if (d.x < 0) d.x = W;
+        if (d.x > W) d.x = 0;
+        if (d.y < 0) d.y = H;
+        if (d.y > H) d.y = 0;
+      }
+
+      for (var i = 0; i < dots.length; i++) {
+        for (var j = i + 1; j < dots.length; j++) {
+          var dx = dots[i].x - dots[j].x;
+          var dy = dots[i].y - dots[j].y;
+          var dist = Math.sqrt(dx*dx + dy*dy);
+          if (dist < MAX_DIST) {
+            var alpha = (1 - dist / MAX_DIST) * 0.18;
+            ctx.beginPath();
+            ctx.moveTo(dots[i].x, dots[i].y);
+            ctx.lineTo(dots[j].x, dots[j].y);
+            ctx.strokeStyle = 'rgba(8,110,119,' + alpha + ')';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+
+      for (var i = 0; i < dots.length; i++) {
+        ctx.beginPath();
+        ctx.arc(dots[i].x, dots[i].y, dots[i].r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(94,207,219,0.45)';
+        ctx.fill();
+      }
+
+      requestAnimationFrame(draw);
+    }
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    init();
+    draw();
+    window.addEventListener('resize', function() { resize(); });
+  })();
+</script>
+</body>
+</html>

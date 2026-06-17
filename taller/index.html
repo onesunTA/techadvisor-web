@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taller: Cómo conseguir más clientes paso a paso | TechAdvisor</title>
+  <meta name="description" content="Taller en vivo para contratistas hispanos. 90 minutos con Irving Pérez. Aprende a conseguir clientes por internet, no solo por referido. $39." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy:    #0f172a;
+      --blue:    #3b82f6;
+      --blue-dk: #2563eb;
+      --orange:  #f97316;
+      --white:   #ffffff;
+      --gray:    #f1f5f9;
+      --slate:   #64748b;
+      --text:    #1e293b;
+      --border:  #e2e8f0;
+      --radius:  10px;
+      --shadow:  0 2px 16px rgba(0,0,0,.08);
+      --font-display: 'Outfit', sans-serif;
+      --font-body:    'Inter', sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-body); font-size: 16px; line-height: 1.65; color: var(--text); background: var(--white); }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    .container { width: 100%; max-width: 680px; margin: 0 auto; padding: 0 20px; }
+
+    /* ── HEADER ── */
+    .site-header { background: var(--white); border-top: 4px solid var(--navy); border-bottom: 1px solid var(--border); padding: 14px 0; }
+    .site-header .container { display: flex; align-items: center; justify-content: space-between; }
+    .site-header img { height: 34px; width: auto; }
+    .header-badge { background: var(--orange); color: var(--white); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 4px 12px; border-radius: 100px; }
+
+    /* ── HERO ── */
+    #hero { background: var(--navy); padding: 52px 0 44px; text-align: center; position: relative; overflow: hidden; }
+    #hero::before {
+      content: '';
+      position: absolute;
+      top: -30%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(circle, rgba(59,130,246,.13) 0%, transparent 65%);
+      pointer-events: none;
+      animation: glowPulse 6s ease-in-out infinite;
+    }
+    @keyframes glowPulse {
+      0%,100% { opacity: .7; transform: translateX(-50%) scale(1); }
+      50%      { opacity: 1;  transform: translateX(-50%) scale(1.08); }
+    }
+    .hero-particles { position: absolute; inset: 0; pointer-events: none; }
+    .hero-particles span {
+      position: absolute;
+      bottom: -12px;
+      border-radius: 50%;
+      animation: floatUp linear infinite;
+    }
+    .hero-particles span:nth-child(1)  { left:  3%; width:10px; height:10px; background:rgba(96,165,250,.85);  box-shadow:0 0 12px 5px rgba(96,165,250,.5);  animation-duration:8s;    animation-delay:0s;   }
+    .hero-particles span:nth-child(2)  { left: 10%; width: 5px; height: 5px; background:rgba(249,115,22,.9);  box-shadow:0 0  8px 3px rgba(249,115,22,.5);  animation-duration:6.5s;  animation-delay:1.2s; }
+    .hero-particles span:nth-child(3)  { left: 18%; width:14px; height:14px; background:rgba(96,165,250,.55); box-shadow:0 0 18px 7px rgba(96,165,250,.3);  animation-duration:11s;   animation-delay:0.4s; }
+    .hero-particles span:nth-child(4)  { left: 26%; width: 4px; height: 4px; background:rgba(255,255,255,.6); box-shadow:0 0  6px 2px rgba(255,255,255,.3); animation-duration:7s;    animation-delay:2.1s; }
+    .hero-particles span:nth-child(5)  { left: 33%; width: 8px; height: 8px; background:rgba(249,115,22,.8);  box-shadow:0 0 10px 4px rgba(249,115,22,.45); animation-duration:7.5s;  animation-delay:3s;   }
+    .hero-particles span:nth-child(6)  { left: 40%; width:16px; height:16px; background:rgba(96,165,250,.45); box-shadow:0 0 20px 8px rgba(96,165,250,.25); animation-duration:13s;   animation-delay:0.8s; }
+    .hero-particles span:nth-child(7)  { left: 47%; width: 3px; height: 3px; background:rgba(249,115,22,.95); box-shadow:0 0  5px 2px rgba(249,115,22,.6);  animation-duration:5.5s;  animation-delay:4.5s; }
+    .hero-particles span:nth-child(8)  { left: 53%; width:11px; height:11px; background:rgba(96,165,250,.75); box-shadow:0 0 13px 5px rgba(96,165,250,.4);  animation-duration:9s;    animation-delay:1.8s; }
+    .hero-particles span:nth-child(9)  { left: 59%; width: 6px; height: 6px; background:rgba(255,255,255,.5); box-shadow:0 0  8px 3px rgba(255,255,255,.25);animation-duration:7.2s;  animation-delay:0.3s; }
+    .hero-particles span:nth-child(10) { left: 65%; width: 7px; height: 7px; background:rgba(249,115,22,.85); box-shadow:0 0  9px 4px rgba(249,115,22,.5);  animation-duration:7s;    animation-delay:0.7s; }
+    .hero-particles span:nth-child(11) { left: 71%; width:13px; height:13px; background:rgba(96,165,250,.6);  box-shadow:0 0 15px 6px rgba(96,165,250,.35); animation-duration:10.5s; animation-delay:2.5s; }
+    .hero-particles span:nth-child(12) { left: 77%; width: 4px; height: 4px; background:rgba(249,115,22,.9);  box-shadow:0 0  6px 2px rgba(249,115,22,.5);  animation-duration:6s;    animation-delay:3.8s; }
+    .hero-particles span:nth-child(13) { left: 83%; width: 9px; height: 9px; background:rgba(96,165,250,.7);  box-shadow:0 0 11px 4px rgba(96,165,250,.4);  animation-duration:8.5s;  animation-delay:1.5s; }
+    .hero-particles span:nth-child(14) { left: 89%; width: 5px; height: 5px; background:rgba(255,255,255,.55);box-shadow:0 0  7px 2px rgba(255,255,255,.3); animation-duration:6.8s;  animation-delay:5.2s; }
+    .hero-particles span:nth-child(15) { left: 95%; width:12px; height:12px; background:rgba(249,115,22,.75); box-shadow:0 0 14px 5px rgba(249,115,22,.4);  animation-duration:9.5s;  animation-delay:0.9s; }
+    .hero-particles span:nth-child(16) { left:  7%; width: 3px; height: 3px; background:rgba(96,165,250,.95); box-shadow:0 0  5px 2px rgba(96,165,250,.6);  animation-duration:5.8s;  animation-delay:6s;   }
+    .hero-particles span:nth-child(17) { left: 22%; width: 7px; height: 7px; background:rgba(249,115,22,.7);  box-shadow:0 0  9px 3px rgba(249,115,22,.4);  animation-duration:8.2s;  animation-delay:2.7s; }
+    .hero-particles span:nth-child(18) { left: 44%; width: 5px; height: 5px; background:rgba(96,165,250,.85); box-shadow:0 0  7px 3px rgba(96,165,250,.5);  animation-duration:6.3s;  animation-delay:4.8s; }
+    .hero-particles span:nth-child(19) { left: 56%; width:15px; height:15px; background:rgba(96,165,250,.4);  box-shadow:0 0 20px 8px rgba(96,165,250,.22); animation-duration:12s;   animation-delay:1.1s; }
+    .hero-particles span:nth-child(20) { left: 68%; width: 4px; height: 4px; background:rgba(255,255,255,.65);box-shadow:0 0  6px 2px rgba(255,255,255,.35);animation-duration:7.4s;  animation-delay:3.3s; }
+    .hero-particles span:nth-child(21) { left: 79%; width: 8px; height: 8px; background:rgba(249,115,22,.8);  box-shadow:0 0 10px 4px rgba(249,115,22,.45); animation-duration:8.8s;  animation-delay:0.6s; }
+    .hero-particles span:nth-child(22) { left: 15%; width:12px; height:12px; background:rgba(96,165,250,.5);  box-shadow:0 0 14px 5px rgba(96,165,250,.3);  animation-duration:10s;   animation-delay:5.5s; }
+    .hero-particles span:nth-child(23) { left: 37%; width: 4px; height: 4px; background:rgba(249,115,22,.85); box-shadow:0 0  6px 2px rgba(249,115,22,.5);  animation-duration:6.1s;  animation-delay:2s;   }
+    .hero-particles span:nth-child(24) { left: 91%; width: 6px; height: 6px; background:rgba(96,165,250,.8);  box-shadow:0 0  8px 3px rgba(96,165,250,.45); animation-duration:7.6s;  animation-delay:4s;   }
+    @keyframes floatUp {
+      0%   { transform: translateY(0)      scale(1);    opacity: 0;  }
+      6%   { opacity: 1; }
+      85%  { opacity: .6; }
+      100% { transform: translateY(-520px) scale(.35);  opacity: 0;  }
+    }
+    #hero .container { position: relative; z-index: 1; }
+    .hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; background: rgba(249,115,22,.15); border: 1px solid rgba(249,115,22,.35); color: var(--orange); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 5px 16px; border-radius: 100px; margin-bottom: 24px; }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); animation: pulse 1.8s ease-in-out infinite; }
+    @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.7)} }
+    .hero-title { font-family: var(--font-display); font-size: clamp(34px, 8vw, 58px); font-weight: 900; color: var(--white); line-height: 1.04; margin-bottom: 18px; letter-spacing: -.04em; }
+    .hero-title span { color: #60a5fa; }
+    .grad {
+      background: linear-gradient(110deg, #60a5fa 0%, #f97316 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-sub { font-family: var(--font-body); font-size: 17px; color: rgba(255,255,255,.65); margin-bottom: 28px; max-width: 520px; margin-left: auto; margin-right: auto; line-height: 1.75; }
+
+    /* Pain hook in hero */
+    .hero-hook { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-left: 3px solid var(--orange); border-radius: var(--radius); padding: 16px 20px; margin-bottom: 28px; text-align: left; max-width: 520px; margin-left: auto; margin-right: auto; }
+    .hero-hook p { font-size: 14px; color: rgba(255,255,255,.65); line-height: 1.7; font-style: italic; }
+    .hero-hook strong { color: rgba(255,255,255,.9); font-style: normal; }
+
+    .hero-schedules { display: flex; flex-direction: column; gap: 8px; align-items: center; margin-bottom: 28px; }
+    .hero-schedule-pill { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); color: rgba(255,255,255,.82); font-size: 14px; font-weight: 600; padding: 9px 20px; border-radius: 100px; }
+    .hero-schedule-pill svg { width: 14px; height: 14px; stroke: #60a5fa; fill: none; stroke-width: 2; flex-shrink: 0; }
+    .hero-price { font-family: var(--font-body); font-size: 13px; color: rgba(255,255,255,.4); margin-bottom: 14px; }
+    .hero-price strong { font-family: var(--font-display); color: rgba(255,255,255,.9); font-size: 28px; font-weight: 700; letter-spacing: -.03em; }
+
+    .btn-primary { display: inline-block; background: var(--blue); color: var(--white); font-family: var(--font-display); font-size: 16px; font-weight: 600; letter-spacing: -.01em; padding: 16px 36px; border-radius: var(--radius); border: none; cursor: pointer; text-decoration: none; transition: background .15s, transform 80ms; }
+    .btn-primary:hover { background: var(--blue-dk); }
+    .btn-primary:active { transform: scale(.97); }
+    .btn-primary.full { display: block; width: 100%; text-align: center; }
+    .btn-primary.large { font-size: 18px; padding: 18px 40px; }
+
+    .hero-sub-note { margin-top: 12px; font-size: 12px; color: rgba(255,255,255,.3); }
+
+    /* spots bar */
+    .spots-bar { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 20px; }
+    .spots-used { display: flex; gap: 3px; }
+    .spot-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--blue); }
+    .spot-dot.taken { background: var(--orange); }
+    .spots-text { font-size: 12px; color: rgba(255,255,255,.45); }
+
+    /* ── SECTIONS BASE ── */
+    section { padding: 56px 0; }
+    .section-label { font-family: var(--font-display); font-size: 11px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--blue); margin-bottom: 10px; }
+    .section-title { font-family: var(--font-display); font-size: clamp(26px, 5vw, 38px); font-weight: 800; color: var(--navy); line-height: 1.1; margin-bottom: 12px; letter-spacing: -.03em; }
+    .section-sub { font-family: var(--font-body); font-size: 16px; color: var(--slate); line-height: 1.75; margin-bottom: 32px; }
+    .mark { background: linear-gradient(180deg, transparent 55%, rgba(249,115,22,.25) 55%); }
+
+    /* ── DOLOR ── */
+    #dolor { background: var(--gray); }
+    .pain-grid { display: flex; flex-direction: column; gap: 12px; }
+    .pain-card { background: var(--white); border-radius: var(--radius); padding: 18px 20px; border-left: 3px solid #fca5a5; display: flex; align-items: flex-start; gap: 14px; }
+    .pain-emoji { font-size: 22px; flex-shrink: 0; line-height: 1; padding-top: 2px; }
+    .pain-card p { font-size: 15px; color: var(--text); line-height: 1.65; }
+    .pain-card p strong { color: var(--navy); }
+    .pain-close { margin-top: 28px; padding: 18px 20px; background: var(--navy); border-radius: var(--radius); text-align: center; }
+    .pain-close p { font-size: 15px; color: rgba(255,255,255,.8); line-height: 1.65; }
+    .pain-close strong { color: #60a5fa; }
+
+    /* ── PARA QUIÉN ── */
+    #para-quien { background: var(--white); }
+    .audience-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .audience-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 15px; color: var(--text); line-height: 1.65; }
+    .icon-circle { width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+    .icon-circle.yes { background: #dbeafe; }
+    .icon-circle.no  { background: #fee2e2; }
+    .icon-circle svg { width: 12px; height: 12px; fill: none; stroke-width: 3; }
+    .icon-circle.yes svg { stroke: var(--blue); }
+    .icon-circle.no  svg { stroke: #ef4444; }
+
+    /* ── SOCIAL PROOF ── */
+    #prueba-social { background: var(--gray); }
+    .testimonials-grid { display: flex; flex-direction: column; gap: 14px; margin-bottom: 32px; }
+    .testimonial-card { background: var(--white); border-radius: var(--radius); padding: 22px 20px; box-shadow: var(--shadow); border-top: 3px solid var(--blue); }
+    .testimonial-stars { color: #f59e0b; font-size: 14px; margin-bottom: 10px; letter-spacing: 2px; }
+    .testimonial-text { font-size: 15px; color: var(--text); line-height: 1.75; margin-bottom: 16px; font-style: italic; }
+    .testimonial-text::before { content: '"'; }
+    .testimonial-text::after  { content: '"'; }
+    .testimonial-author { display: flex; align-items: center; gap: 12px; }
+    .testimonial-avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--blue); display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; color: var(--white); flex-shrink: 0; overflow: hidden; }
+    .testimonial-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .testimonial-name { font-family: var(--font-display); font-size: 15px; font-weight: 700; color: var(--navy); letter-spacing: -.01em; }
+    .testimonial-role { font-family: var(--font-body); font-size: 12px; color: var(--slate); }
+
+    /* Event photo strip */
+    .event-strip { background: var(--navy); border-radius: var(--radius); overflow: hidden; }
+    .event-strip-photo { width: 100%; height: 200px; object-fit: cover; display: block; }
+    .event-strip-placeholder { width: 100%; height: 200px; background: rgba(255,255,255,.05); display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px; border: 2px dashed rgba(255,255,255,.15); border-radius: var(--radius); }
+    .event-strip-placeholder p { font-size: 13px; color: rgba(255,255,255,.3); }
+    .event-strip-caption { padding: 14px 18px; }
+    .event-strip-caption p { font-size: 13px; color: rgba(255,255,255,.55); }
+    .event-strip-caption strong { color: rgba(255,255,255,.85); display: block; font-size: 14px; margin-bottom: 4px; }
+
+    /* ── APRENDER ── */
+    #aprender { background: var(--white); }
+    .learn-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .learn-item { display: flex; align-items: flex-start; gap: 16px; background: var(--gray); border-radius: var(--radius); padding: 18px 20px; border-left: 3px solid var(--blue); }
+    .learn-num { font-family: var(--font-display); font-size: 28px; font-weight: 900; color: var(--blue); line-height: 1; flex-shrink: 0; min-width: 28px; padding-top: 0; opacity: .9; letter-spacing: -.03em; }
+    .learn-content {}
+    .learn-title { font-family: var(--font-display); font-size: 15px; font-weight: 600; color: var(--navy); margin-bottom: 3px; letter-spacing: -.01em; }
+    .learn-desc { font-family: var(--font-body); font-size: 13px; color: var(--slate); line-height: 1.65; }
+
+    /* ── BONUS WA ── */
+    .bonus-item { display: flex; align-items: flex-start; gap: 16px; background: #f0fdf4; border-radius: var(--radius); padding: 18px 20px; border-left: 3px solid #25d366; margin-top: 12px; }
+    .bonus-wa-icon { width: 26px; height: 26px; fill: #25d366; flex-shrink: 0; margin-top: 2px; }
+    .bonus-item .learn-title { color: #15803d; }
+
+    /* ── INSTRUCTOR ── */
+    #instructor { background: var(--navy); }
+    #instructor .section-label { color: #60a5fa; }
+    #instructor .section-title { color: var(--white); margin-bottom: 28px; }
+    .instructor-wrap { display: flex; gap: 24px; align-items: flex-start; }
+    .instructor-photo-wrap { flex-shrink: 0; }
+    .instructor-photo { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 3px solid var(--blue); display: block; }
+    .instructor-photo-placeholder { width: 100px; height: 100px; border-radius: 50%; background: var(--blue); display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 700; color: var(--white); border: 3px solid rgba(96,165,250,.5); flex-shrink: 0; }
+    .instructor-name { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: var(--white); margin-bottom: 2px; letter-spacing: -.02em; }
+    .instructor-title { font-family: var(--font-display); font-size: 11px; font-weight: 600; color: #60a5fa; text-transform: uppercase; letter-spacing: .12em; margin-bottom: 14px; }
+    .instructor-bio { font-size: 15px; color: rgba(255,255,255,.65); line-height: 1.8; }
+    .instructor-bio p { margin-bottom: 10px; }
+    .instructor-bio p:last-child { margin-bottom: 0; }
+    .instructor-bio strong { color: rgba(255,255,255,.85); }
+    .instructor-stats { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.1); }
+    .instructor-stat { text-align: center; }
+    .instructor-stat-num { font-size: 22px; font-weight: 700; color: #60a5fa; line-height: 1; }
+    .instructor-stat-label { font-size: 11px; color: rgba(255,255,255,.4); text-transform: uppercase; letter-spacing: .06em; margin-top: 3px; }
+
+    /* ── HORARIOS ── */
+    #horarios { background: var(--gray); }
+    .urgency-bar { background: #fff7ed; border: 1px solid #fed7aa; border-radius: var(--radius); padding: 12px 16px; margin-bottom: 24px; display: flex; align-items: center; gap: 10px; }
+    .urgency-bar svg { width: 16px; height: 16px; stroke: var(--orange); fill: none; stroke-width: 2; flex-shrink: 0; }
+    .urgency-bar p { font-size: 14px; color: #9a3412; font-weight: 600; }
+    .schedules-grid { display: flex; flex-direction: column; gap: 16px; }
+    .schedule-card { background: var(--white); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 24px 22px; box-shadow: var(--shadow); }
+    .schedule-card.featured { border-color: var(--blue); border-width: 2px; }
+    .schedule-day-badge { display: inline-flex; align-items: center; gap: 6px; background: #eff6ff; color: var(--blue); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 4px 12px; border-radius: 100px; margin-bottom: 12px; }
+    .schedule-day-badge svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 2; }
+    .schedule-date { font-family: var(--font-display); font-size: 20px; font-weight: 700; color: var(--navy); margin-bottom: 4px; letter-spacing: -.02em; }
+    .schedule-time { font-size: 15px; color: var(--slate); margin-bottom: 16px; display: flex; align-items: center; gap: 6px; }
+    .schedule-time svg { width: 14px; height: 14px; stroke: var(--slate); fill: none; stroke-width: 2; flex-shrink: 0; }
+    .schedule-meta { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+    .schedule-meta-item { display: flex; align-items: center; gap: 5px; font-size: 13px; color: var(--slate); }
+    .schedule-meta-item svg { width: 13px; height: 13px; stroke: var(--blue); fill: none; stroke-width: 2; }
+    .schedule-spots { font-size: 12px; font-weight: 700; color: #92400e; background: #fef3c7; padding: 3px 10px; border-radius: 100px; margin-bottom: 16px; display: inline-block; }
+    .schedule-price-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .schedule-price-label { font-size: 12px; color: var(--slate); }
+    .schedule-price-amount { font-family: var(--font-display); font-size: 28px; font-weight: 700; color: var(--navy); line-height: 1; letter-spacing: -.03em; }
+
+    /* ── FAQ ── */
+    #faq { background: var(--white); }
+    .faq-list { display: flex; flex-direction: column; gap: 12px; }
+    .faq-item { border: 1.5px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .faq-item summary { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px; font-family: var(--font-display); font-weight: 600; font-size: 15px; color: var(--navy); cursor: pointer; list-style: none; gap: 12px; letter-spacing: -.01em; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-toggle { width: 24px; height: 24px; border-radius: 50%; background: #eff6ff; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 18px; font-weight: 400; color: var(--blue); transition: background .15s; line-height: 1; }
+    details[open] .faq-toggle { background: var(--blue); color: var(--white); }
+    .faq-answer { padding: 14px 20px 18px; font-size: 15px; color: var(--slate); line-height: 1.75; border-top: 1px solid var(--border); }
+
+    /* ── CTA FINAL ── */
+    #cta-final { background: var(--navy); padding: 64px 0; text-align: center; border-top: 4px solid var(--blue); }
+    .cta-final-title { font-family: var(--font-display); font-size: clamp(26px, 5.5vw, 40px); font-weight: 700; color: var(--white); line-height: 1.1; margin-bottom: 10px; letter-spacing: -.03em; }
+    .cta-final-title span { color: #60a5fa; }
+    .cta-final-sub { font-size: 16px; color: rgba(255,255,255,.55); margin-bottom: 32px; }
+    .cta-stack { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .cta-reassurance { font-size: 13px; color: rgba(255,255,255,.3); }
+    .cta-reassurance svg { display: inline; width: 12px; height: 12px; stroke: rgba(255,255,255,.3); fill: none; stroke-width: 2; margin-right: 4px; vertical-align: middle; }
+
+    /* ── FOOTER ── */
+    footer { background: #070f1f; padding: 32px 0; text-align: center; }
+    footer img { height: 30px; width: auto; margin: 0 auto 14px; opacity: .85; filter: brightness(0) invert(1); }
+    .footer-contact { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; color: rgba(255,255,255,.5); margin-bottom: 8px; flex-wrap: wrap; }
+    .footer-contact a { color: #60a5fa; font-weight: 600; }
+    .footer-wa-icon { width: 18px; height: 18px; fill: #25d366; flex-shrink: 0; }
+    footer p.copy { font-size: 12px; color: rgba(255,255,255,.2); }
+
+    /* ── URGENCY TOP BAR ── */
+    #urgency-bar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1001;
+      background: #09111f;
+      border-bottom: 2px solid var(--orange);
+      transform: translateY(-110%);
+      transition: transform .38s cubic-bezier(.4,0,.2,1);
+    }
+    #urgency-bar.visible   { transform: translateY(0); }
+    #urgency-bar.dismissed { transform: translateY(-110%); }
+    .ub-inner {
+      max-width: 680px; margin: 0 auto; padding: 8px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .ub-left { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .ub-dot  { width: 7px; height: 7px; border-radius: 50%; background: var(--orange); animation: pulse 1.8s ease-in-out infinite; flex-shrink: 0; }
+    .ub-label { font-size: 12px; font-weight: 600; color: rgba(255,255,255,.65); white-space: nowrap; }
+    .ub-countdown { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .ub-block { display: flex; flex-direction: column; align-items: center; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1); border-radius: 6px; padding: 3px 8px; min-width: 38px; }
+    .ub-block span { font-family: var(--font-display); font-size: 18px; font-weight: 800; color: var(--white); line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+    .ub-block em { font-size: 9px; font-style: normal; color: rgba(255,255,255,.35); text-transform: uppercase; letter-spacing: .06em; margin-top: 1px; }
+    .ub-sep { font-size: 16px; font-weight: 700; color: rgba(255,255,255,.25); margin: 0 1px; padding-bottom: 6px; }
+    .ub-right { display: flex; align-items: center; gap: 8px; }
+    .ub-cta { background: var(--orange); color: var(--white); font-size: 13px; font-weight: 700; padding: 7px 16px; border-radius: 8px; white-space: nowrap; text-decoration: none; transition: background .15s; }
+    .ub-cta:hover { background: #ea6c00; }
+    .ub-close { background: none; border: none; cursor: pointer; color: rgba(255,255,255,.3); font-size: 20px; line-height: 1; padding: 2px 4px; transition: color .15s; }
+    .ub-close:hover { color: rgba(255,255,255,.7); }
+    @media (max-width: 520px) {
+      .ub-label { display: none; }
+      .ub-block span { font-size: 15px; }
+      .ub-block { min-width: 32px; padding: 3px 6px; }
+    }
+
+    /* ── STICKY BOTTOM ── */
+    .sticky-cta { display: none; position: fixed; bottom: 0; left: 0; right: 0; background: var(--navy); border-top: 3px solid var(--blue); padding: 11px 20px; z-index: 999; align-items: center; justify-content: space-between; gap: 12px; }
+    .sticky-cta-copy { font-size: 13px; font-weight: 600; color: rgba(255,255,255,.8); line-height: 1.3; }
+    .sticky-cta-copy span { display: block; font-size: 11px; font-weight: 400; color: rgba(255,255,255,.4); }
+    .sticky-cta a { background: var(--blue); color: var(--white); font-weight: 700; font-size: 14px; padding: 10px 20px; border-radius: var(--radius); white-space: nowrap; flex-shrink: 0; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .sticky-cta { display: flex; }
+      body { padding-bottom: 66px; }
+      #hero { padding: 36px 0 32px; }
+      .instructor-wrap { flex-direction: column; gap: 16px; }
+      .btn-primary.large { font-size: 16px; padding: 16px 28px; }
+    }
+    @media (min-width: 600px) {
+      .schedules-grid { flex-direction: row; }
+      .schedule-card { flex: 1; }
+      .testimonials-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      .testimonials-grid .testimonial-card:last-child { grid-column: 1 / -1; }
+    }
+    @media (min-width: 600px) and (max-width: 720px) {
+      .testimonials-grid .testimonial-card:last-child { grid-column: auto; }
+    }
+  </style>
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '534448323006620');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=534448323006620&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+</head>
+<body>
+
+<!-- ─── URGENCY TOP BAR ─── -->
+<div id="urgency-bar" role="alert">
+  <div class="ub-inner">
+    <div class="ub-left">
+      <span class="ub-dot"></span>
+      <span class="ub-label">Precio especial cierra en:</span>
+    </div>
+    <div class="ub-countdown">
+      <div class="ub-block"><span id="cd-days">--</span><em>días</em></div>
+      <div class="ub-sep">:</div>
+      <div class="ub-block"><span id="cd-hours">--</span><em>hrs</em></div>
+      <div class="ub-sep">:</div>
+      <div class="ub-block"><span id="cd-mins">--</span><em>min</em></div>
+      <div class="ub-sep">:</div>
+      <div class="ub-block"><span id="cd-secs">--</span><em>seg</em></div>
+    </div>
+    <div class="ub-right">
+      <a href="#horarios" class="ub-cta">Reservar — $39</a>
+      <button class="ub-close" aria-label="Cerrar">×</button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── HEADER ─── -->
+<header class="site-header">
+  <div class="container">
+    <img src="https://assets.cdn.filesafe.space/WC2Ux64nVCG0QO4VSYZT/media/68af741f8fd78438b94dfe3d.png" alt="TechAdvisor" />
+    <span class="header-badge">EN VIVO</span>
+  </div>
+</header>
+
+<!-- ─── HERO ─── -->
+<section id="hero">
+  <div class="hero-particles" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+  </div>
+  <div class="container">
+    <div class="hero-eyebrow"><span class="live-dot"></span>Taller en vivo · Zoom · 90 minutos</div>
+
+    <h1 class="hero-title">
+      Cómo conseguir<br><span class="grad">más clientes</span><br>paso a paso
+    </h1>
+    <p class="hero-sub">Para contratistas hispanos que quieren dejar de esperar que alguien los recomiende.</p>
+
+    <!-- Pain hook -->
+    <div class="hero-hook">
+      <p><strong>"Trabajo bien, tengo clientes… pero todos llegaron por alguien que me conocía. Si ese flujo se detiene, no sé qué haría."</strong><br>
+      Si te reconoces en eso, este taller es para ti.</p>
+    </div>
+
+    <div class="hero-schedules">
+      <div class="hero-schedule-pill">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Miércoles 18 de junio — 7:00pm Texas
+      </div>
+      <div class="hero-schedule-pill">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Sábado 21 de junio — 10:00am Texas
+      </div>
+    </div>
+
+    <p class="hero-price">Un solo pago de <strong>$39</strong></p>
+    <a href="#horarios" class="btn-primary large">Quiero mi lugar — $39</a>
+    <p class="hero-sub-note">Elige tu horario abajo · Solo 25 lugares por sesión</p>
+
+    <!-- Spots visual indicator -->
+    <div class="spots-bar">
+    </div>
+  </div>
+</section>
+
+<!-- ─── DOLOR ─── -->
+<section id="dolor">
+  <div class="container">
+    <p class="section-label">El problema real</p>
+    <h2 class="section-title">¿Te pasa <span class="mark">alguna de estas?</span></h2>
+
+    <div class="pain-grid">
+      <div class="pain-card">
+        <span class="pain-emoji">📱</span>
+        <p>Tu único "canal de ventas" es tu número de WhatsApp. Cuando la gente no te busca, <strong>no hay clientes nuevos.</strong></p>
+      </div>
+      <div class="pain-card">
+        <span class="pain-emoji">📉</span>
+        <p>En temporada lenta no tienes de dónde jalar trabajo. El referido <strong>no te da control</strong> sobre cuándo ni cuánto entra.</p>
+      </div>
+      <div class="pain-card">
+        <span class="pain-emoji">🔍</span>
+        <p>Cuando buscas tu empresa en Google, <strong>no apareces.</strong> El cliente que te necesita en este momento no te va a encontrar.</p>
+      </div>
+      <div class="pain-card">
+        <span class="pain-emoji">💸</span>
+        <p>Tus competidores — que trabajan igual o peor que tú — están consiguiendo clientes por internet <strong>y tú no sabes cómo.</strong></p>
+      </div>
+    </div>
+
+    <div class="pain-close">
+      <p>Eso no es mala suerte. Es que nadie te enseñó cómo funciona el sistema.<br><strong>Este taller es exactamente eso: el sistema, paso a paso.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── PARA QUIÉN ─── -->
+<section id="para-quien">
+  <div class="container">
+    <p class="section-label">¿Este taller es para ti?</p>
+    <h2 class="section-title">Para quién es este taller</h2>
+    <p class="section-sub">Está hecho para un perfil específico. Checa si aplicas.</p>
+
+    <ul class="audience-list">
+      <li>
+        <span class="icon-circle yes"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+        Tienes una empresa de construcción activa — roofing, pintura, HVAC, plomería, remodelación
+      </li>
+      <li>
+        <span class="icon-circle yes"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+        La mayoría de tus clientes llegan por referido o por alguien que te conoce personalmente
+      </li>
+      <li>
+        <span class="icon-circle yes"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+        Quieres que clientes que no te conocen te encuentren solos en internet
+      </li>
+      <li>
+        <span class="icon-circle yes"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span>
+        No quieres teoría — quieres saber exactamente qué hacer primero, esta semana
+      </li>
+      <li>
+        <span class="icon-circle no"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></span>
+        <em style="color:#94a3b8;">No es para ti si apenas estás empezando y no tienes ningún cliente todavía</em>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ─── PRUEBA SOCIAL ─── -->
+<section id="prueba-social">
+  <div class="container">
+    <p class="section-label">Lo que dicen quienes ya trabajaron con Irving</p>
+    <h2 class="section-title">Resultados reales</h2>
+    <p class="section-sub">Más de 200 contratistas han tomado talleres y eventos de TechAdvisor.</p>
+
+    <div class="testimonials-grid">
+
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">Honestamente no esperaba tanto por $39. Seguí los pasos de Google que explicó y ese mismo fin de semana actualicé mi perfil. En el mes me llegaron como 3 llamadas de gente que no me conocía. No es una locura pero para mí fue suficiente para ver que sí funciona.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">RM</div>
+          <div>
+            <div class="testimonial-name">Roberto M.</div>
+            <div class="testimonial-role">Roofing · Katy, TX</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">He pagado cosas más caras que no me dijeron nada concreto. Este taller sí me dio una lista de cosas que hacer, no nada más teoría. Salí sabiendo por dónde empezar, que era lo que necesitaba.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">JL</div>
+          <div>
+            <div class="testimonial-name">Javier L.</div>
+            <div class="testimonial-role">HVAC · Houston, TX</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">Lo que más me sirvió es que él entiende cómo trabaja un contratista. No te habla como si fueras una agencia con equipo — te habla como alguien que también estuvo ahí. Eso hace diferencia.</p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">CA</div>
+          <div>
+            <div class="testimonial-name">Carlos A.</div>
+            <div class="testimonial-role">Remodelación · Sugar Land, TX</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Fotos de evento -->
+    <div style="display:flex; gap:10px; margin-bottom:0; border-radius:var(--radius); overflow:hidden;">
+      <div style="flex:1.6; min-width:0;">
+        <img src="img/evento-grupo.jpg" alt="Evento TechAdvisor con contratistas hispanos — Houston TX" style="width:100%; height:220px; object-fit:cover; display:block;" />
+      </div>
+      <div style="flex:1; min-width:0;">
+        <img src="img/irving-escenario.jpg" alt="Irving Pérez presentando en The Westin Houston" style="width:100%; height:220px; object-fit:cover; display:block;" />
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── LO QUE VAS A APRENDER ─── -->
+<section id="aprender">
+  <div class="container">
+    <p class="section-label">Contenido del taller</p>
+    <h2 class="section-title">Lo que vas a aprender <span class="mark">en 90 minutos</span></h2>
+    <p class="section-sub">Cada parte tiene un propósito concreto. Sin relleno.</p>
+
+    <ul class="learn-list">
+      <li class="learn-item">
+        <span class="learn-num">1</span>
+        <div class="learn-content">
+          <div class="learn-title">Por qué el referido solo no es suficiente</div>
+          <div class="learn-desc">No es que el referido sea malo — es que no te da control. Vamos a ver por qué y qué pasa si no cambias eso.</div>
+        </div>
+      </li>
+      <li class="learn-item">
+        <span class="learn-num">2</span>
+        <div class="learn-content">
+          <div class="learn-title">Cómo aparecer en Google cuando un cliente busca tu oficio</div>
+          <div class="learn-desc">Sin pagar publicidad. El cliente ya está buscando — la pregunta es si te va a encontrar a ti o a otro.</div>
+        </div>
+      </li>
+      <li class="learn-item">
+        <span class="learn-num">3</span>
+        <div class="learn-content">
+          <div class="learn-title">Qué hace una página web profesional que WhatsApp no puede hacer</div>
+          <div class="learn-desc">No es solo "tener página". Es que la página trabaja por ti las 24 horas, incluso cuando duermes.</div>
+        </div>
+      </li>
+      <li class="learn-item">
+        <span class="learn-num">4</span>
+        <div class="learn-content">
+          <div class="learn-title">Cómo capturar el lead para que no se pierda</div>
+          <div class="learn-desc">El cliente llegó a tu página. ¿Qué pasa después? Te voy a mostrar cómo hacer que ese lead entre a tu sistema.</div>
+        </div>
+      </li>
+      <li class="learn-item">
+        <span class="learn-num">5</span>
+        <div class="learn-content">
+          <div class="learn-title">El primer paso que puedes tomar esta semana</div>
+          <div class="learn-desc">No necesitas dinero ni contratar a nadie todavía. Hay una acción concreta que puedes hacer en los próximos 7 días.</div>
+        </div>
+      </li>
+    </ul>
+
+    <!-- Bonus WhatsApp -->
+    <div class="bonus-item">
+      <svg class="bonus-wa-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.558 4.112 1.528 5.837L.057 23.997l6.304-1.453C8.007 23.49 9.96 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818c-1.876 0-3.618-.518-5.101-1.41l-.366-.217-3.74.862.929-3.631-.237-.373C2.587 15.505 2.182 13.812 2.182 12 2.182 6.573 6.573 2.182 12 2.182S21.818 6.573 21.818 12 17.427 21.818 12 21.818z"/></svg>
+      <div class="learn-content">
+        <div class="learn-title">+ Acceso a comunidad privada de WhatsApp</div>
+        <div class="learn-desc">Al registrarte entras a un grupo exclusivo donde podrás hacer preguntas directamente a Irving después del taller.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── INSTRUCTOR ─── -->
+<section id="instructor">
+  <div class="container">
+    <p class="section-label">Quien te enseña</p>
+    <h2 class="section-title">Sobre Irving Pérez</h2>
+
+    <div class="instructor-wrap">
+      <div class="instructor-photo-wrap">
+        <img src="img/irving-enseñando.jpg" alt="Irving Pérez — TechAdvisor" class="instructor-photo" />
+      </div>
+      <div>
+        <div class="instructor-name">Irving Pérez</div>
+        <div class="instructor-title">Fundador de TechAdvisor · Dueño de empresa de roofing</div>
+        <div class="instructor-bio">
+          <p>No soy un "experto en marketing digital" que nunca ha puesto un techo. <strong>Soy contratista.</strong> Tengo mi empresa de roofing en Houston y viví exactamente lo que tú estás viviendo — depender del referido, no saber de dónde iban a venir los clientes el siguiente mes.</p>
+          <p>Construí TechAdvisor porque ninguna herramienta del mercado estaba pensada para nosotros — los contratistas hispanos que hablamos español, que trabajamos con las manos y que no tenemos tiempo para aprender tecnología desde cero.</p>
+          <p><strong>Lo que enseño en este taller es lo que yo mismo hice.</strong> No teoría de libro.</p>
+        </div>
+        <div class="instructor-stats">
+          <div class="instructor-stat">
+            <div class="instructor-stat-num">5+</div>
+            <div class="instructor-stat-label">años como contratista</div>
+          </div>
+          <div class="instructor-stat">
+            <div class="instructor-stat-num">200+</div>
+            <div class="instructor-stat-label">contratistas ayudados</div>
+          </div>
+          <div class="instructor-stat">
+            <div class="instructor-stat-num">Houston</div>
+            <div class="instructor-stat-label">base de operaciones</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── HORARIOS ─── -->
+<section id="horarios">
+  <div class="container">
+    <p class="section-label">Elige tu lugar</p>
+    <h2 class="section-title">Dos horarios disponibles</h2>
+
+    <div class="urgency-bar">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <p>Los lugares son limitados — 25 por sesión. No se garantiza repetición del taller con este precio.</p>
+    </div>
+
+    <div class="schedules-grid">
+
+      <!-- Miércoles -->
+      <div class="schedule-card">
+        <div class="schedule-day-badge">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Miércoles
+        </div>
+        <div class="schedule-date">Miércoles 18 de junio, 2026</div>
+        <div class="schedule-time">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          7:00pm hora de Texas (CT)
+        </div>
+        <div class="schedule-meta">
+          <span class="schedule-meta-item">
+            <svg viewBox="0 0 24 24"><path d="M15 10l-4 4L7 10"/><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            Zoom en vivo
+          </span>
+          <span class="schedule-meta-item">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            90 minutos
+          </span>
+        </div>
+        <div class="schedule-spots">⚡ Solo 25 lugares</div>
+        <div class="schedule-price-row">
+          <div>
+            <div class="schedule-price-label">Precio único</div>
+            <div class="schedule-price-amount">$39</div>
+          </div>
+        </div>
+        <a href="https://buy.stripe.com/5kQ14o0rH3pPbsw6vq7Re0b" class="btn-primary full">Registrarme — Miércoles</a>
+      </div>
+
+      <!-- Sábado -->
+      <div class="schedule-card featured">
+        <div class="schedule-day-badge">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Sábado
+        </div>
+        <div class="schedule-date">Sábado 21 de junio, 2026</div>
+        <div class="schedule-time">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          10:00am hora de Texas (CT)
+        </div>
+        <div class="schedule-meta">
+          <span class="schedule-meta-item">
+            <svg viewBox="0 0 24 24"><path d="M15 10l-4 4L7 10"/><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            Zoom en vivo
+          </span>
+          <span class="schedule-meta-item">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            90 minutos
+          </span>
+        </div>
+        <div class="schedule-spots">⚡ Solo 25 lugares</div>
+        <div class="schedule-price-row">
+          <div>
+            <div class="schedule-price-label">Precio único</div>
+            <div class="schedule-price-amount">$39</div>
+          </div>
+        </div>
+        <a href="https://buy.stripe.com/aFa14oa2hgcB5484ni7Re0a" class="btn-primary full">Registrarme — Sábado</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ─── FAQ ─── -->
+<section id="faq">
+  <div class="container">
+    <p class="section-label">Preguntas frecuentes</p>
+    <h2 class="section-title" style="margin-bottom:28px;">Lo que suelen preguntar</h2>
+
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>¿Es en vivo o grabado? <span class="faq-toggle">+</span></summary>
+        <div class="faq-answer">100% en vivo por Zoom con Irving. Puedes hacer preguntas durante la sesión y obtener respuestas sobre tu situación específica. Esa es la ventaja de asistir en vivo — nadie más va a tener exactamente tus preguntas.</div>
+      </details>
+      <details class="faq-item">
+        <summary>¿Habrá grabación disponible después? <span class="faq-toggle">+</span></summary>
+        <div class="faq-answer">No se garantiza grabación. La experiencia está diseñada para ser en vivo — la interacción, las preguntas en tiempo real y la energía de la sesión no se replican en un video que ves solo en casa. Si te registras, aparta tu hora y asiste. Vale la pena.</div>
+      </details>
+      <details class="faq-item">
+        <summary>¿Funciona si no soy contratista de roofing? <span class="faq-toggle">+</span></summary>
+        <div class="faq-answer">Sí. El taller aplica para cualquier contratista de construcción — pintura, HVAC, plomería, concreto, remodelación. Los principios de cómo conseguir clientes por internet son los mismos sin importar el oficio.</div>
+      </details>
+    </div>
+
+    <div style="text-align:center; margin-top:36px;">
+      <a href="#horarios" class="btn-primary">Ver horarios y registrarme</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA FINAL ─── -->
+<section id="cta-final">
+  <div class="container">
+    <h2 class="cta-final-title">El cliente que te necesita<br><span class="grad">está buscando en Google ahora.</span></h2>
+    <p class="cta-final-sub">¿Apareces tú, o aparece otro?</p>
+    <div class="cta-stack">
+      <a href="#horarios" class="btn-primary large">Quiero aprender — $39</a>
+      <p class="cta-reassurance">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Pago seguro · Solo 25 lugares · Zoom en vivo con Irving
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="container">
+    <img src="https://assets.cdn.filesafe.space/WC2Ux64nVCG0QO4VSYZT/media/68af741f8fd78438b94dfe3d.png" alt="TechAdvisor" />
+    <div class="footer-contact">
+      <svg class="footer-wa-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.558 4.112 1.528 5.837L.057 23.997l6.304-1.453C8.007 23.49 9.96 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818c-1.876 0-3.618-.518-5.101-1.41l-.366-.217-3.74.862.929-3.631-.237-.373C2.587 15.505 2.182 13.812 2.182 12 2.182 6.573 6.573 2.182 12 2.182S21.818 6.573 21.818 12 17.427 21.818 12 21.818z"/></svg>
+      ¿Dudas? Escríbele a Irving directamente:
+      <a href="https://wa.me/18322652383" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <p class="copy">© 2026 TechAdvisor · Todos los derechos reservados</p>
+  </div>
+</footer>
+
+<!-- ─── STICKY CTA ─── -->
+<div class="sticky-cta">
+  <div class="sticky-cta-copy">
+    Taller en vivo con Irving
+    <span>$39 · 25 lugares · Zoom</span>
+  </div>
+  <a href="#horarios">Ver horarios</a>
+</div>
+
+
+<script>
+  // ── ACTUALIZAR con la fecha real del taller cuando la tengas ──
+  // Formato: 'YYYY-MM-DDTHH:MM:SS'  (hora de Texas = CT)
+  const TARGET_DATE = new Date('2026-06-18T19:00:00');
+
+  const bar    = document.getElementById('urgency-bar');
+  const hero   = document.getElementById('hero');
+  let dismissed = false;
+
+  // Countdown
+  function updateCountdown() {
+    const diff = TARGET_DATE - new Date();
+    if (diff <= 0) { bar.style.display = 'none'; return; }
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    document.getElementById('cd-days').textContent  = String(d).padStart(2,'0');
+    document.getElementById('cd-hours').textContent = String(h).padStart(2,'0');
+    document.getElementById('cd-mins').textContent  = String(m).padStart(2,'0');
+    document.getElementById('cd-secs').textContent  = String(s).padStart(2,'0');
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // Show/hide on scroll
+  window.addEventListener('scroll', () => {
+    if (dismissed) return;
+    if (hero.getBoundingClientRect().bottom < 0) {
+      bar.classList.add('visible');
+    } else {
+      bar.classList.remove('visible');
+    }
+  }, { passive: true });
+
+  // Dismiss
+  bar.querySelector('.ub-close').addEventListener('click', () => {
+    dismissed = true;
+    bar.classList.remove('visible');
+    bar.classList.add('dismissed');
+  });
+</script>
+</body>
+</html>

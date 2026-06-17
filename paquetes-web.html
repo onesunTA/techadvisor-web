@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paquetes de Sitio Web — TechAdvisor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --teal: #086E77; --teal-2: #0D8E9A; --teal-lt: #E0F5F7;
+      --orange: #F97316; --orange-dk: #EA6C0C;
+      --navy: #0F172A; --text: #1E293B; --text-2: #475569;
+      --border: #E2E8F0; --gray-lt: #F8FAFC;
+      --font-d: "Manrope", system-ui, sans-serif;
+      --font-b: "Inter", system-ui, sans-serif;
+      --r: 12px; --r-lg: 18px;
+      --shadow: 0 4px 20px rgba(15,23,42,.08);
+      --shadow-lg: 0 8px 40px rgba(15,23,42,.14);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-b); color: var(--text); background: var(--gray-lt); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+
+    /* HEADER */
+    .doc-header { background: var(--navy); padding: 40px 0 36px; text-align: center; }
+    .doc-header img { height: 36px; margin: 0 auto 20px; filter: brightness(0) invert(1); }
+    .doc-header h1 { font-family: var(--font-d); font-size: 28px; font-weight: 800; color: #fff; letter-spacing: -.02em; margin-bottom: 8px; }
+    .doc-header p { font-size: 15px; color: rgba(255,255,255,.6); }
+
+    /* INTRO */
+    .intro { max-width: 800px; margin: 48px auto 0; padding: 0 24px; text-align: center; }
+    .intro h2 { font-family: var(--font-d); font-size: 22px; font-weight: 800; color: var(--navy); margin-bottom: 12px; }
+    .intro p { font-size: 15px; color: var(--text-2); line-height: 1.75; }
+
+    /* PACKAGES GRID */
+    .packages { max-width: 1060px; margin: 40px auto; padding: 0 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: start; }
+
+    .pkg-card { background: #fff; border-radius: var(--r-lg); border: 1.5px solid var(--border); box-shadow: var(--shadow); overflow: hidden; position: relative; }
+    .pkg-card.featured { border-color: var(--teal); box-shadow: var(--shadow-lg); transform: translateY(-8px); }
+    .pkg-badge { position: absolute; top: 16px; right: 16px; background: var(--teal); color: #fff; font-family: var(--font-d); font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px; border-radius: 20px; }
+
+    .pkg-header { padding: 28px 28px 20px; border-bottom: 1px solid var(--border); }
+    .pkg-tier { font-family: var(--font-d); font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text-2); margin-bottom: 6px; }
+    .pkg-name { font-family: var(--font-d); font-size: 22px; font-weight: 800; color: var(--navy); margin-bottom: 16px; }
+    .pkg-price-block { display: flex; align-items: flex-end; gap: 6px; }
+    .pkg-price { font-family: var(--font-d); font-size: 38px; font-weight: 800; color: var(--navy); line-height: 1; }
+    .pkg-price sup { font-size: 20px; vertical-align: top; margin-top: 4px; }
+    .pkg-price-note { font-size: 13px; color: var(--text-2); margin-bottom: 4px; }
+    .pkg-monthly { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; background: var(--gray-lt); border: 1px solid var(--border); border-radius: 20px; padding: 5px 12px; font-size: 13px; font-weight: 600; color: var(--text-2); }
+    .pkg-monthly strong { color: var(--teal); }
+    .featured .pkg-monthly { background: var(--teal-lt); border-color: var(--teal); }
+
+    .pkg-desc { padding: 20px 28px 0; font-size: 14px; color: var(--text-2); line-height: 1.65; }
+
+    .pkg-includes { padding: 20px 28px; }
+    .pkg-includes-title { font-family: var(--font-d); font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-2); margin-bottom: 14px; }
+    .pkg-feature { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; font-size: 14px; color: var(--text); line-height: 1.5; }
+    .pkg-feature .check { width: 18px; height: 18px; border-radius: 50%; background: var(--teal-lt); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+    .featured .pkg-feature .check { background: var(--teal-lt); }
+    .pkg-feature .check svg { color: var(--teal); }
+    .pkg-feature .x { width: 18px; height: 18px; border-radius: 50%; background: #F1F5F9; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+    .pkg-feature .x svg { color: #CBD5E1; }
+    .pkg-feature span { flex: 1; }
+
+    .pkg-cta { padding: 0 28px 28px; }
+    .btn-pkg { display: block; text-align: center; padding: 13px 20px; border-radius: var(--r); font-family: var(--font-d); font-weight: 700; font-size: 14px; transition: all .2s; }
+    .btn-pkg-outline { border: 2px solid var(--border); color: var(--text); background: none; }
+    .btn-pkg-outline:hover { border-color: var(--teal); color: var(--teal); }
+    .btn-pkg-fill { background: var(--teal); color: #fff; border: none; }
+    .btn-pkg-fill:hover { background: var(--teal-2); }
+
+    /* IDEAL CLIENT CHIPS */
+    .pkg-ideal { padding: 0 28px 18px; }
+    .ideal-label { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-2); margin-bottom: 8px; }
+    .ideal-chip { display: inline-block; background: var(--orange); color: #fff; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 20px; margin-right: 6px; margin-bottom: 6px; }
+
+    /* DELIVERY */
+    .pkg-delivery { padding: 0 28px 20px; display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-2); }
+    .pkg-delivery svg { color: var(--teal); flex-shrink: 0; }
+
+    /* EXTRAS TABLE */
+    .extras { max-width: 800px; margin: 0 auto 48px; padding: 0 24px; }
+    .extras h2 { font-family: var(--font-d); font-size: 18px; font-weight: 800; color: var(--navy); margin-bottom: 20px; }
+    .extras-table { width: 100%; border-collapse: collapse; background: #fff; border-radius: var(--r); overflow: hidden; box-shadow: var(--shadow); }
+    .extras-table th { background: var(--navy); color: #fff; padding: 12px 20px; text-align: left; font-family: var(--font-d); font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+    .extras-table td { padding: 13px 20px; border-bottom: 1px solid var(--border); font-size: 14px; color: var(--text); }
+    .extras-table tr:last-child td { border-bottom: none; }
+    .extras-table tr:nth-child(even) td { background: var(--gray-lt); }
+    .extras-table td:nth-child(2) { font-weight: 600; color: var(--teal); white-space: nowrap; }
+
+    /* DIFFERENTIATORS */
+    .diff { max-width: 800px; margin: 0 auto 48px; padding: 0 24px; }
+    .diff h2 { font-family: var(--font-d); font-size: 18px; font-weight: 800; color: var(--navy); margin-bottom: 20px; }
+    .diff-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .diff-item { background: #fff; border-radius: var(--r); padding: 20px; box-shadow: var(--shadow); }
+    .diff-icon { width: 40px; height: 40px; border-radius: 10px; background: var(--teal-lt); display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+    .diff-icon svg { color: var(--teal); }
+    .diff-item h3 { font-family: var(--font-d); font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+    .diff-item p { font-size: 13px; color: var(--text-2); line-height: 1.6; }
+
+    /* ROI CALLOUT */
+    .roi { max-width: 800px; margin: 0 auto 48px; padding: 0 24px; }
+    .roi-box { background: var(--navy); border-radius: var(--r-lg); padding: 32px 36px; }
+    .roi-box h2 { font-family: var(--font-d); font-size: 18px; font-weight: 800; color: #fff; margin-bottom: 20px; }
+    .roi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .roi-item { text-align: center; }
+    .roi-num { font-family: var(--font-d); font-size: 32px; font-weight: 800; color: var(--orange); line-height: 1; }
+    .roi-label { font-size: 13px; color: rgba(255,255,255,.65); margin-top: 6px; line-height: 1.4; }
+
+    /* CRM UPSELL */
+    .crm-upsell { max-width: 800px; margin: 0 auto 48px; padding: 0 24px; }
+    .crm-box { background: linear-gradient(135deg, var(--teal) 0%, var(--teal-2) 100%); border-radius: var(--r-lg); padding: 28px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+    .crm-box h3 { font-family: var(--font-d); font-size: 18px; font-weight: 800; color: #fff; margin-bottom: 6px; }
+    .crm-box p { font-size: 14px; color: rgba(255,255,255,.8); line-height: 1.6; }
+    .crm-price { text-align: center; flex-shrink: 0; }
+    .crm-price .num { font-family: var(--font-d); font-size: 28px; font-weight: 800; color: #fff; }
+    .crm-price .sub { font-size: 12px; color: rgba(255,255,255,.7); }
+
+    /* FOOTER */
+    .doc-footer { background: var(--navy); padding: 28px 24px; text-align: center; }
+    .doc-footer p { font-size: 13px; color: rgba(255,255,255,.45); }
+    .doc-footer a { color: rgba(255,255,255,.6); }
+    .doc-footer strong { color: rgba(255,255,255,.8); }
+
+    /* PRINT */
+    @media print {
+      body { background: #fff; }
+      .pkg-card.featured { transform: none; }
+      .btn-pkg { display: none; }
+    }
+
+    @media (max-width: 900px) {
+      .packages { grid-template-columns: 1fr; }
+      .pkg-card.featured { transform: none; }
+      .diff-grid { grid-template-columns: 1fr 1fr; }
+      .roi-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .diff-grid { grid-template-columns: 1fr; }
+      .roi-grid { grid-template-columns: 1fr; }
+      .roi-box { padding: 24px 20px; }
+      .crm-box { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="doc-header">
+  <img src="logo/TA1.png" alt="TechAdvisor">
+  <h1>Paquetes de Sitio Web para Contratistas</h1>
+  <p>Presencia digital profesional — bilingüe, optimizada y conectada a tu CRM</p>
+</div>
+
+<!-- INTRO -->
+<div class="intro">
+  <h2>Elige el nivel de presencia que tu empresa necesita</h2>
+  <p>Cada paquete incluye un sitio web bilingüe (inglés/español), diseñado específicamente para contratistas — no plantillas genéricas. Tu sitio detecta el idioma del dispositivo y se integra directamente con tu sistema de seguimiento de leads.</p>
+</div>
+
+<!-- PACKAGES -->
+<div class="packages">
+
+  <!-- PACK 1: PRESENCIA -->
+  <div class="pkg-card">
+    <div class="pkg-header">
+      <div class="pkg-tier">Paquete 1</div>
+      <div class="pkg-name">Presencia</div>
+      <div class="pkg-price-block">
+        <div class="pkg-price"><sup>$</sup>450</div>
+        <div class="pkg-price-note">único</div>
+      </div>
+      <div class="pkg-monthly"><strong>$35/mes</strong> hosting + mantenimiento</div>
+    </div>
+    <div class="pkg-desc">
+      Para el contratista que necesita estar en el mapa digital — una página profesional que convierte visitantes en llamadas.
+    </div>
+    <div class="pkg-ideal">
+      <div class="ideal-label">Ideal para</div>
+      <span class="ideal-chip">Empresa nueva</span>
+      <span class="ideal-chip">Solo presencia básica</span>
+    </div>
+    <div class="pkg-includes">
+      <div class="pkg-includes-title">Qué incluye</div>
+      <div class="pkg-feature">
+        <div class="check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <span>1 página (landing page completa)</span>
+      </div>
+      <div class="pkg-feature">
+        <div class="check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <span>Hero + Servicios + Nosotros + Áreas + Formulario</span>
+      </div>
+      <div class="pkg-feature">
+        <div class="check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <span>Bilingüe inglés/español</span>
+      </div>
+      <div class="pkg-feature">
+        <div class="check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <span>Formulario conectado a tu CRM/GHL</span>
+      </div>
+      <div class="pkg-feature">
+        <div class="check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <span>Mobile responsive</span>
+      </div>
+      <div class="pkg-feature">
+        <div class="check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <span>SEO básico (título, meta, Google indexable)</span>
+      </div>
+      <div class="pkg-feature">
+        <div class="check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <span>Sección de preguntas frecuentes</span>
+      </div>
+      <div class="pkg-feature">
+        <div class="x"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
+        <span style="color:#94A3B8;">Páginas de servicio individuales</span>
+      </div>
+      <div class="pkg-feature">
+        <div class="x"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
+        <span style="color:#94A3B8;">Blog con artículos</span>
+      </div>
+      <div class="pkg-feature">
+        <div class="x"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
+        <span style="color:#94A3B8;">Schema markup avanzado</span>
+      </div>
+    </div>
+    <div class="pkg-delivery">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      Entrega en 5–7 días hábiles
+    </div>
+    <div class="pkg-cta">
+      <a href="#" class="btn-pkg btn-pkg-outline">Solicitar cotización</a>
+    </div>
+  </div>
+
+  <!-- PACK 2: PROFESIONAL (FEATURED) -->
+  <div class="pkg-card featured">
+    <div class="pkg-badge">Más popular</div>
+    <div class="pkg-header">
+      <div class="pkg-tier">Paquete 2</div>
+      <div class="pkg-name">Profesional</div>
+      <div class="pkg-price-block">
+        <div class="pkg-price"><sup>$</sup>897</div>
+        <div class="pkg-price-note">único</div>
+      </div>
+      <div class="pkg-monthly"><strong>$65/mes</strong> hosting + mantenimiento</div>
+    </div>
+    <div class="pkg-desc">
+      Para el contratista que quiere destacarse de la competencia con un sitio multipágina, optimizado y con presencia de marca sólida.
+    </div>
+    <div class="pkg-ideal">
+      <div class="ideal-label">Ideal para</div>
+      <span class="ideal-chip">En crecimiento</span>
+      <span class="ideal-chip">3–5 servicios</span>
+      <span class="ideal-chip">Quiere más leads</span>
+    </div>
+    <div class="pkg-includes">
+      <div class="pkg-includes-title">Qué incluye</div>
+      <div class="pkg-feature">
+        <div class="check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <span>4–6 páginas (Home + 2–3 servicios + Nosotros + Áreas)</span>
+      </div>
+      <div class="pkg-feature">
+        <div class="check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <span>Todo lo del paquete Presencia</span>
+      </div>
+      <div class="pkg-feature">
+        <div class="check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <span>Páginas de servicio individuales</span>
+      </div>
+      <div class="pkg-feature">
+        <div class="check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <span>SEO intermedio + Schema LocalBusiness</span>
+      </div>
+      <div class="pkg-feature">
+        <div class="check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <span>Página de áreas de servicio</span>
+      </div>
+      <div class="pkg-feature">
+        <div class="check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <span>Blog hub (sin artículos individuales)</span>
+      </div>
+      <div class="pkg-feature">
+        <div class="check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <span>Certificaciones y logos de marcas</span>
+      </div>
+      <div class="pkg-feature">
+        <div class="check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <span>Trust bar con acreditaciones</span>
+      </div>
+      <div class="pkg-feature">
+        <div class="x"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
+        <span style="color:#94A3B8;">Artículos de blog individuales</span>
+      </div>
+      <div class="pkg-feature">
+        <div class="x"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
+        <span style="color:#94A3B8;">SEO local avanzado por ciudad</span>
+      </div>
+    </div>
+    <div class="pkg-delivery">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      Entrega en 10–14 días hábiles
+    </div>
+    <div class="pkg-cta">
+      <a href="#" class="btn-pkg btn-pkg-fill">Solicitar cotización</a>
+    </div>
+  </div>
+
+  <!-- PACK 3: AUTORIDAD -->
+  <div class="pkg-card">
+    <div class="pkg-header">
+      <div class="pkg-tier">Paquete 3</div>
+      <div class="pkg-name">Autoridad</div>
+      <div class="pkg-price-block">
+        <div class="pkg-price"><sup>$</sup>1,397</div>
+        <div class="pkg-price-note">único</div>
+      </div>
+      <div class="pkg-monthly"><strong>$99/mes</strong> hosting + mantenimiento</div>
+    </div>
+    <div class="pkg-desc">
+      Para la empresa establecida que quiere dominar su mercado local en Google — sitio completo, blog con artículos, SEO profundo y presencia de autoridad.
+    </div>
+    <div class="pkg-ideal">
+      <div class="ideal-label">Ideal para</div>
+      <span class="ideal-chip">Empresa establecida</span>
+      <span class="ideal-chip">Quiere dominar Google</span>
+    </div>
+    <div class="pkg-includes">
+      <div class="pkg-includes-title">Qué incluye</div>
+      <div class="pkg-feature">
+        <div class="check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <span>8–12 páginas completas</span>
+      </div>
+      <div class="pkg-feature">
+        <div class="check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <span>Todo lo del paquete Profesional</span>
+      </div>
+      <div class="pkg-feature">
+        <div class="check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <span>Blog con 3 artículos bilingüe completos</span>
+      </div>
+      <div class="pkg-feature">
+        <div class="check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <span>SEO avanzado — Schema FAQPage + Article</span>
+      </div>
+      <div class="pkg-feature">
+        <div class="check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <span>SEO local por ciudad (tarjetas por área)</span>
+      </div>
+      <div class="pkg-feature">
+        <div class="check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <span>Página Sobre Nosotros con historia de la empresa</span>
+      </div>
+      <div class="pkg-feature">
+        <div class="check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <span>Consentimiento SMS A2P en formularios</span>
+      </div>
+      <div class="pkg-feature">
+        <div class="check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <span>Página de cada servicio con FAQ propia</span>
+      </div>
+      <div class="pkg-feature">
+        <div class="check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <span>Animaciones de scroll, estadísticas, testimonios</span>
+      </div>
+      <div class="pkg-feature">
+        <div class="check"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <span>Subida a hosting + configuración de dominio</span>
+      </div>
+    </div>
+    <div class="pkg-delivery">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      Entrega en 21–30 días hábiles
+    </div>
+    <div class="pkg-cta">
+      <a href="#" class="btn-pkg btn-pkg-outline">Solicitar cotización</a>
+    </div>
+  </div>
+
+</div>
+
+<!-- EXTRAS -->
+<div class="extras">
+  <h2>Servicios adicionales</h2>
+  <table class="extras-table">
+    <thead>
+      <tr>
+        <th>Servicio</th>
+        <th>Precio</th>
+        <th>Descripción</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Artículo de blog adicional</td>
+        <td>$150</td>
+        <td>Artículo bilingüe completo (800–1,200 palabras), optimizado para SEO, con su propia URL</td>
+      </tr>
+      <tr>
+        <td>Página de servicio adicional</td>
+        <td>$200</td>
+        <td>Página completa de servicio bilingüe con FAQ, formulario y schema markup</td>
+      </tr>
+      <tr>
+        <td>Landing page de campaña</td>
+        <td>$350</td>
+        <td>Página dedicada para Google Ads o Meta Ads con CTA específico y tracking</td>
+      </tr>
+      <tr>
+        <td>Horas de modificaciones</td>
+        <td>$65/hr</td>
+        <td>Cambios de contenido, imágenes, precios o estructura fuera del plan de mantenimiento</td>
+      </tr>
+      <tr>
+        <td>Integración Google Tag Manager</td>
+        <td>$99</td>
+        <td>Instalación de GTM + configuración de conversiones para Google Ads o Meta Pixel</td>
+      </tr>
+      <tr>
+        <td>Migración de dominio + SSL</td>
+        <td>$75</td>
+        <td>Configuración de dominio existente, SSL, redirect 301 si aplica</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- DIFFERENTIATORS -->
+<div class="diff">
+  <h2>Por qué no es lo mismo que cualquier agencia</h2>
+  <div class="diff-grid">
+    <div class="diff-item">
+      <div class="diff-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+      </div>
+      <h3>Hecho para contratistas</h3>
+      <p>No son plantillas. Cada sitio se diseña conociendo cómo funciona roofing, seguros, temporadas y el proceso de ventas del contratista.</p>
+    </div>
+    <div class="diff-item">
+      <div class="diff-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>
+      </div>
+      <h3>Bilingüe real</h3>
+      <p>Detección automática de idioma del dispositivo. El cliente hispano ve español por defecto. El cliente anglo ve inglés. Sin perder a ninguno.</p>
+    </div>
+    <div class="diff-item">
+      <div class="diff-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+      </div>
+      <h3>Conectado a tu CRM</h3>
+      <p>Cada formulario manda los leads directo a tu pipeline de GHL. Sin copiar emails. Sin perder contactos. El lead entra solo.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ROI -->
+<div class="roi">
+  <div class="roi-box">
+    <h2>El argumento financiero para tu cliente</h2>
+    <div class="roi-grid">
+      <div class="roi-item">
+        <div class="roi-num">$8k</div>
+        <div class="roi-label">Valor promedio de un trabajo de seguro en roofing</div>
+      </div>
+      <div class="roi-item">
+        <div class="roi-num">1 trabajo</div>
+        <div class="roi-label">Es suficiente para recuperar el costo del paquete Autoridad</div>
+      </div>
+      <div class="roi-item">
+        <div class="roi-num">24/7</div>
+        <div class="roi-label">El sitio captura leads mientras el contratista está en obra</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CRM UPSELL -->
+<div class="crm-upsell">
+  <div class="crm-box">
+    <div>
+      <h3>¿Ya tienes el sitio? Súmale el CRM.</h3>
+      <p>Con GoHighLevel como tu sistema de seguimiento, cada lead del sitio web entra a un pipeline automatizado — seguimiento por SMS, recordatorios y reportes en un solo lugar.</p>
+    </div>
+    <div class="crm-price">
+      <div class="num">$35–$49</div>
+      <div class="sub">/ mes — subcuenta CRM</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="doc-footer">
+  <p><strong>TechAdvisor</strong> — El equipo de tecnología para contratistas hispanos · <a href="https://techadvisor.marketing">techadvisor.marketing</a></p>
+  <p style="margin-top:8px;">Preguntas: <a href="mailto:info@onesunamerica.com">info@onesunamerica.com</a></p>
+</div>
+
+</body>
+</html>

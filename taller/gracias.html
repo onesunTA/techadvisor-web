@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¡Registro completado! | TechAdvisor</title>
+
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '534448323006620');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=534448323006620&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+
+  <!-- Evento de compra -->
+  <script>
+    fbq('track', 'Purchase', {
+      value: 39,
+      currency: 'USD',
+    });
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0f172a;
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+    }
+    .container { max-width: 560px; width: 100%; }
+    .check {
+      width: 80px; height: 80px;
+      background: #f97316;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 32px;
+      font-size: 36px;
+      box-shadow: 0 0 32px 8px rgba(249,115,22,.35);
+    }
+    h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(28px, 6vw, 40px);
+      font-weight: 900;
+      margin-bottom: 16px;
+      line-height: 1.08;
+      letter-spacing: -.03em;
+    }
+    .grad {
+      background: linear-gradient(110deg, #60a5fa 0%, #f97316 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    p {
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.75;
+      color: #94a3b8;
+      margin-bottom: 12px;
+    }
+    .highlight {
+      color: #f97316;
+      font-weight: 600;
+    }
+    .box {
+      background: #1e293b;
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: 14px;
+      padding: 24px;
+      margin: 32px 0;
+      text-align: left;
+    }
+    .box h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: #3b82f6;
+      margin-bottom: 16px;
+    }
+    .box ul {
+      list-style: none;
+      padding: 0;
+    }
+    .box ul li {
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      color: #cbd5e1;
+      padding: 10px 0;
+      border-bottom: 1px solid #1e3a5f22;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      line-height: 1.5;
+    }
+    .box ul li:last-child { border-bottom: none; }
+    .box ul li::before {
+      content: "";
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      background: rgba(59,130,246,.15);
+      border: 1.5px solid rgba(59,130,246,.4);
+      flex-shrink: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233b82f6' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E");
+      background-size: 11px;
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+    .btn {
+      display: inline-block;
+      background: #f97316;
+      color: #ffffff;
+      font-family: 'Outfit', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -.01em;
+      padding: 15px 34px;
+      border-radius: 10px;
+      text-decoration: none;
+      margin-top: 8px;
+      transition: opacity .15s, transform 80ms;
+    }
+    .btn:hover { opacity: .9; }
+    .btn:active { transform: scale(.97); }
+    .logo { height: 34px; margin: 0 auto 40px; filter: brightness(0) invert(1); opacity: .85; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img src="../logo/logo-techadvisor.png" alt="TechAdvisor" class="logo" onerror="this.style.display='none'">
+
+    <div class="check">✓</div>
+
+    <h1>¡Ya tienes <span class="grad">tu lugar!</span></h1>
+
+    <p>Tu registro al taller <span class="highlight">"Cómo conseguir más clientes paso a paso"</span> está confirmado.</p>
+
+    <p>Te enviaremos el link de Zoom antes del evento. Revisa tu correo y tu WhatsApp.</p>
+
+    <div class="box">
+      <h3>Lo que te llevas del taller</h3>
+      <ul>
+        <li>Cómo aparecer en Google sin pagar publicidad</li>
+        <li>Qué hace una página web que WhatsApp no puede</li>
+        <li>Cómo capturar leads para que no se pierdan</li>
+        <li>Acceso a comunidad privada de WhatsApp con Irving</li>
+      </ul>
+    </div>
+
+    <p style="color:#64748b; font-size:14px;">¿Tienes alguna pregunta? Escríbenos directo.</p>
+
+    <a href="https://wa.me/18322652383" class="btn">Escribir a Irving por WhatsApp</a>
+  </div>
+</body>
+</html>

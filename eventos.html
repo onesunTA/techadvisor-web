@@ -1,0 +1,1767 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechAdvisor Academy — Evento para Contratistas Hispanos | TechAdvisor Houston</title>
+  <meta name="description" content="TechAdvisor Academy: evento presencial en Houston, TX exclusivo para contratistas hispanos. Networking, workshops de tecnología y estrategias reales para escalar tu empresa." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --purple:    #086E77;
+      --purple-lt: #e8f7f8;
+      --orange:    #F97316;
+      --orange-dk: #ea6c0a;
+      --navy:      #0F172A;
+      --slate:     #334155;
+      --muted:     #64748B;
+      --bg:        #F8FAFC;
+      --surface:   #FFFFFF;
+      --border:    #E2E8F0;
+      --radius:    10px;
+      --radius-lg: 16px;
+      --shadow:    0 4px 24px rgba(0,0,0,.07);
+      --shadow-lg: 0 12px 48px rgba(0,0,0,.11);
+      --transition: 220ms ease;
+      --max:       1100px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Open Sans', sans-serif;
+      font-size: 16px; line-height: 1.65;
+      color: var(--navy); background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    .container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+    /* ── Bilingual ──────────────────────────────── */
+    html[lang="en"] [data-es] { display: none !important; }
+    html[lang="es"] [data-en] { display: none !important; }
+
+    /* ── Scroll animations ──────────────────────── */
+    .fade-up {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      .fade-up { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* ── Navbar ─────────────────────────────────── */
+    #navbar {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow var(--transition), backdrop-filter var(--transition), background var(--transition);
+    }
+    #navbar.scrolled {
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      background: rgba(255,255,255,0.88);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px; gap: 16px;
+    }
+    .nav-logo { flex-shrink: 0; }
+    .nav-logo img { height: 44px; width: auto; max-width: none; display: block; }
+    .nav-links {
+      display: flex; align-items: center; gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: 'Open Sans', sans-serif;
+      font-size: 14px; font-weight: 600; color: var(--slate);
+      transition: color var(--transition);
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--purple); }
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .lang-toggle {
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px; font-weight: 700;
+      padding: 6px 16px; border-radius: 100px;
+      border: 2px solid var(--purple); color: var(--purple);
+      background: transparent; cursor: pointer;
+      transition: background var(--transition), color var(--transition);
+    }
+    .lang-toggle:hover { background: var(--purple-lt); }
+    .btn-nav-cta {
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px; font-weight: 700;
+      padding: 10px 20px; border-radius: var(--radius);
+      background: var(--orange); color: #fff; border: none; cursor: pointer;
+      transition: background var(--transition), transform var(--transition);
+      white-space: nowrap; display: inline-flex; align-items: center;
+    }
+    .btn-nav-cta:hover { background: var(--orange-dk); transform: translateY(-1px); }
+
+    /* hamburger */
+    .hamburger {
+      display: none; flex-direction: column; justify-content: center; gap: 5px;
+      width: 36px; height: 36px; background: none; border: none; cursor: pointer; padding: 4px;
+    }
+    .hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: var(--navy); border-radius: 2px;
+      transition: transform 0.3s, opacity 0.3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none; flex-direction: column;
+      background: var(--surface); border-top: 1px solid var(--border);
+      padding: 16px 24px 20px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-size: 15px; font-weight: 600; color: var(--slate);
+      padding: 10px 0; border-bottom: 1px solid var(--border);
+      transition: color var(--transition);
+    }
+    .mobile-menu a:last-child { border-bottom: none; }
+    .mobile-menu a:hover { color: var(--purple); }
+    .mobile-menu-actions {
+      display: flex; align-items: center; gap: 10px; margin-top: 16px; flex-wrap: wrap;
+    }
+
+    /* ── Buttons ────────────────────────────────── */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      font-family: 'Poppins', sans-serif; font-weight: 700;
+      border-radius: var(--radius); cursor: pointer;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      border: none; text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--orange); color: #fff;
+      padding: 15px 32px; font-size: 16px;
+    }
+    .btn-primary:hover { background: var(--orange-dk); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(249,115,22,.35); }
+    .btn-outline-white {
+      background: transparent; color: rgba(255,255,255,.9);
+      padding: 14px 32px; font-size: 16px;
+      border: 2px solid rgba(255,255,255,.25);
+    }
+    .btn-outline-white:hover { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.5); transform: translateY(-2px); }
+    .btn-sm { padding: 10px 22px; font-size: 14px; }
+
+    /* ── Section base ───────────────────────────── */
+    section { padding: 88px 0; }
+    .eyebrow {
+      display: block;
+      font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--purple); margin-bottom: 14px;
+    }
+    .section-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(28px, 3.8vw, 44px);
+      font-weight: 800; line-height: 1.15;
+      color: var(--navy); letter-spacing: -.02em;
+      margin-bottom: 16px;
+    }
+    .section-title .hl { color: var(--orange); }
+    .section-sub {
+      font-size: 17px; color: var(--muted); line-height: 1.65;
+      max-width: 600px; margin-bottom: 52px;
+    }
+    .text-center { text-align: center; }
+    .text-center .section-sub { margin-left: auto; margin-right: auto; }
+
+    /* ── HERO ───────────────────────────────────── */
+    #hero {
+      background: #060d18;
+      position: relative;
+      overflow: hidden;
+      padding: 120px 0 96px;
+      min-height: 92vh;
+      display: flex; align-items: center;
+    }
+    .hero-bg-gradient {
+      position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 80% 70% at 15% 60%, rgba(249,115,22,.13) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 80% at 80% 30%, rgba(8,110,119,.11) 0%, transparent 65%),
+        radial-gradient(ellipse 40% 40% at 55% 80%, rgba(249,115,22,.06) 0%, transparent 50%);
+    }
+    .hero-grid-overlay {
+      position: absolute; inset: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+    .hero-glow-line {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(249,115,22,.4) 30%, rgba(8,110,119,.4) 70%, transparent 100%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      position: relative; z-index: 2;
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      gap: 0;
+    }
+    .hero-badge {
+      width: 96px; height: 96px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--orange) 0%, #c45a0a 100%);
+      display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+      margin-bottom: 36px;
+      box-shadow: 0 0 60px rgba(249,115,22,.35), 0 0 120px rgba(249,115,22,.12);
+      animation: badgePulse 3s ease-in-out infinite;
+    }
+    @keyframes badgePulse {
+      0%, 100% { box-shadow: 0 0 60px rgba(249,115,22,.35), 0 0 120px rgba(249,115,22,.12); }
+      50%       { box-shadow: 0 0 80px rgba(249,115,22,.5),  0 0 160px rgba(249,115,22,.18); }
+    }
+    .hero-badge-text {
+      font-family: 'Poppins', sans-serif;
+      font-size: 9px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+      color: #fff; line-height: 1.3; text-align: center;
+    }
+    .hero-eyebrow {
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--orange); margin-bottom: 20px;
+      display: flex; align-items: center; gap: 10px; justify-content: center;
+    }
+    .hero-eyebrow-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--orange);
+      animation: dotPulse 2s ease-in-out infinite;
+    }
+    @keyframes dotPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: .5; transform: scale(1.5); }
+    }
+    .hero-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(48px, 9vw, 88px);
+      font-weight: 900; line-height: 0.96;
+      letter-spacing: -.035em;
+      color: #fff;
+      margin-bottom: 18px;
+    }
+    .hero-title .word-el { color: rgba(255,255,255,.45); }
+    .hero-title .word-det { color: #fff; }
+    .hero-subtitle {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(18px, 2.5vw, 26px);
+      font-weight: 600; line-height: 1.25;
+      color: rgba(255,255,255,.6);
+      margin-bottom: 28px;
+    }
+    .hero-subtitle .hl { color: var(--orange); }
+    .hero-desc {
+      font-size: 17px; color: rgba(255,255,255,.45);
+      line-height: 1.7; max-width: 620px;
+      margin: 0 auto 36px;
+    }
+    .hero-ctas {
+      display: flex; align-items: center; gap: 16px;
+      flex-wrap: wrap; justify-content: center;
+      margin-bottom: 44px;
+    }
+    .hero-meta {
+      display: flex; align-items: center; gap: 8px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px; font-weight: 600;
+      color: rgba(255,255,255,.32); letter-spacing: .04em;
+    }
+    .hero-meta-sep {
+      width: 4px; height: 4px; border-radius: 50%;
+      background: rgba(255,255,255,.2);
+    }
+
+    /* ── DETAILS ────────────────────────────────── */
+    #details { background: var(--surface); }
+    .details-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 64px; align-items: center; margin-top: 52px;
+    }
+    .details-text {}
+    .details-cols {
+      display: grid; grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px; margin-top: 48px;
+    }
+    .impact-col {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--purple);
+      border-radius: var(--radius-lg);
+      padding: 28px 20px; text-align: center;
+    }
+    .impact-col:nth-child(2) { border-top-color: var(--orange); }
+    .impact-col:nth-child(3) { border-top-color: #5ecfdb; }
+    .impact-icon {
+      width: 48px; height: 48px; border-radius: var(--radius);
+      background: var(--purple-lt);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 16px;
+    }
+    .impact-col:nth-child(2) .impact-icon { background: #fff7ed; }
+    .impact-col:nth-child(3) .impact-icon { background: #f0fdff; }
+    .impact-icon svg { width: 22px; height: 22px; stroke: var(--purple); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .impact-col:nth-child(2) .impact-icon svg { stroke: var(--orange); }
+    .impact-col:nth-child(3) .impact-icon svg { stroke: #086E77; }
+    .impact-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 15px; font-weight: 800;
+      color: var(--navy); margin-bottom: 8px; line-height: 1.2;
+    }
+    .impact-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+    .details-visual {
+      background: #060d18;
+      border-radius: var(--radius-lg);
+      padding: 48px 36px;
+      position: relative; overflow: hidden;
+    }
+    .details-visual-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 100%, rgba(249,115,22,.1) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .details-visual-inner { position: relative; z-index: 1; text-align: center; }
+    .details-visual-icon {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: rgba(249,115,22,.15);
+      border: 2px solid rgba(249,115,22,.3);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 24px;
+    }
+    .details-visual-icon svg { width: 34px; height: 34px; stroke: var(--orange); stroke-width: 1.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .details-visual-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 28px; font-weight: 800; color: #fff;
+      letter-spacing: -.02em; line-height: 1.1; margin-bottom: 12px;
+    }
+    .details-visual-sub { font-size: 15px; color: rgba(255,255,255,.4); line-height: 1.6; margin-bottom: 28px; }
+    .details-badge-row { display: flex; flex-direction: column; gap: 10px; }
+    .details-badge {
+      display: flex; align-items: center; gap: 12px;
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: var(--radius); padding: 12px 16px;
+    }
+    .details-badge-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--orange); flex-shrink: 0;
+    }
+    .details-badge-dot--purple { background: #5ecfdb; }
+    .details-badge span { font-size: 13px; color: rgba(255,255,255,.6); font-weight: 600; }
+
+    /* ── AGENDA ─────────────────────────────────── */
+    #agenda { background: var(--bg); }
+    .agenda-list {
+      display: flex; flex-direction: column; gap: 0;
+      margin-top: 52px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .agenda-item {
+      display: flex; gap: 0; align-items: stretch;
+      border-bottom: 1px solid var(--border);
+      transition: background var(--transition);
+    }
+    .agenda-item:last-child { border-bottom: none; }
+    .agenda-item:hover { background: var(--bg); }
+    .agenda-time {
+      flex-shrink: 0; width: 100px;
+      background: var(--bg);
+      border-right: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; padding: 24px 12px;
+      font-family: 'Poppins', sans-serif; font-size: 11px; font-weight: 700;
+      color: var(--muted); letter-spacing: .06em; text-transform: uppercase;
+      text-align: center;
+    }
+    .agenda-content {
+      flex: 1; padding: 24px 28px; display: flex; gap: 16px; align-items: flex-start;
+    }
+    .agenda-num {
+      flex-shrink: 0;
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--purple-lt);
+      border: 2px solid rgba(8,110,119,.2);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Poppins', sans-serif; font-size: 12px; font-weight: 800;
+      color: var(--purple);
+    }
+    .agenda-item:nth-child(3) .agenda-num,
+    .agenda-item:nth-child(5) .agenda-num { background: #fff7ed; border-color: rgba(249,115,22,.2); color: var(--orange); }
+    .agenda-body {}
+    .agenda-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 17px; font-weight: 800; color: var(--navy);
+      line-height: 1.2; margin-bottom: 6px;
+    }
+    .agenda-desc { font-size: 14px; color: var(--muted); line-height: 1.6; }
+    .agenda-note {
+      margin-top: 20px; padding: 16px 20px;
+      background: var(--purple-lt);
+      border: 1px solid rgba(8,110,119,.15);
+      border-radius: var(--radius);
+      font-size: 13px; color: var(--purple); line-height: 1.6;
+    }
+    .agenda-note strong { font-weight: 700; }
+
+    /* ── FOR WHOM ───────────────────────────────── */
+    #for-whom { background: var(--surface); }
+    .profiles-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 24px; margin-top: 52px;
+    }
+    .profile-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px 28px;
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .profile-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .profile-num {
+      font-family: 'Poppins', sans-serif;
+      font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--purple); margin-bottom: 16px;
+    }
+    .profile-card:nth-child(2) .profile-num { color: var(--orange); }
+    .profile-card:nth-child(3) .profile-num { color: #086E77; }
+    .profile-icon {
+      width: 52px; height: 52px; border-radius: var(--radius);
+      background: var(--purple-lt);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+    }
+    .profile-card:nth-child(2) .profile-icon { background: #fff7ed; }
+    .profile-card:nth-child(3) .profile-icon { background: var(--purple-lt); }
+    .profile-icon svg { width: 24px; height: 24px; stroke: var(--purple); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .profile-card:nth-child(2) .profile-icon svg { stroke: var(--orange); }
+    .profile-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 19px; font-weight: 800; color: var(--navy);
+      line-height: 1.2; margin-bottom: 12px;
+    }
+    .profile-desc { font-size: 14px; color: var(--muted); line-height: 1.65; }
+    .profiles-cta {
+      margin-top: 44px; text-align: center;
+    }
+    .profiles-cta p {
+      font-family: 'Poppins', sans-serif;
+      font-size: 18px; font-weight: 700; color: var(--navy);
+      margin-bottom: 24px; line-height: 1.4;
+    }
+
+    /* ── WHY TECHADVISOR ────────────────────────── */
+    #why-us {
+      background: var(--navy);
+      position: relative; overflow: hidden;
+    }
+    .why-bg {
+      position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 80% at 90% 10%, rgba(8,110,119,.08) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 50% at 10% 80%, rgba(249,115,22,.06) 0%, transparent 60%);
+    }
+    .why-inner { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; text-align: center; }
+    .why-inner .eyebrow { color: rgba(255,255,255,.35); }
+    .why-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(26px, 3.5vw, 40px);
+      font-weight: 800; line-height: 1.18;
+      color: #fff; letter-spacing: -.02em;
+      margin-bottom: 20px;
+    }
+    .why-title .hl { color: var(--orange); }
+    .why-desc {
+      font-size: 17px; color: rgba(255,255,255,.5); line-height: 1.75;
+      max-width: 680px; margin: 0 auto 48px;
+    }
+    .why-proof-row {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: var(--radius-lg); overflow: hidden;
+      margin-top: 48px;
+    }
+    .why-proof {
+      background: rgba(255,255,255,.03);
+      padding: 32px 20px; text-align: center;
+    }
+    .why-proof-num {
+      font-family: 'Poppins', sans-serif;
+      font-size: 36px; font-weight: 800; color: #5ecfdb;
+      line-height: 1; margin-bottom: 8px;
+    }
+    .why-proof-label { font-size: 13px; color: rgba(255,255,255,.4); font-weight: 600; line-height: 1.4; }
+
+    /* ── NOTIFY FORM ────────────────────────────── */
+    #notify {
+      background: linear-gradient(135deg, #7c2d0a 0%, #c45a0a 40%, #a84d09 100%);
+      position: relative; overflow: hidden;
+    }
+    .notify-bg {
+      position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 70% 60% at 80% 20%, rgba(249,115,22,.15) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 70% at 20% 80%, rgba(0,0,0,.15) 0%, transparent 70%);
+    }
+    .notify-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+    .notify-eyebrow {
+      display: block;
+      font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+      color: rgba(255,255,255,.6); margin-bottom: 16px; text-align: center;
+    }
+    .notify-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(30px, 4.5vw, 52px);
+      font-weight: 900; line-height: 1.05; letter-spacing: -.025em;
+      color: #fff; text-align: center; margin-bottom: 14px;
+    }
+    .notify-sub {
+      font-size: 16px; color: rgba(255,255,255,.65);
+      line-height: 1.65; text-align: center; margin-bottom: 44px;
+    }
+    .notify-form {
+      background: rgba(0,0,0,.2);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      backdrop-filter: blur(8px);
+    }
+    .form-row {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 16px; margin-bottom: 16px;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 7px; }
+    .form-label {
+      font-family: 'Poppins', sans-serif;
+      font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+      color: rgba(255,255,255,.65);
+    }
+    .form-input {
+      width: 100%;
+      font-family: 'Open Sans', sans-serif; font-size: 15px;
+      padding: 12px 16px; border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.15);
+      background: rgba(255,255,255,.08);
+      color: #fff; outline: none;
+      transition: border-color var(--transition), background var(--transition);
+    }
+    .form-input::placeholder { color: rgba(255,255,255,.3); }
+    .form-input:focus { border-color: rgba(255,255,255,.45); background: rgba(255,255,255,.12); }
+    .form-row-single { margin-bottom: 16px; }
+    .form-submit-wrap { margin-top: 24px; text-align: center; }
+    .btn-submit {
+      font-family: 'Poppins', sans-serif; font-size: 16px; font-weight: 800;
+      padding: 16px 48px; border-radius: var(--radius);
+      background: #fff; color: #7c2d0a;
+      border: none; cursor: pointer;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      display: inline-flex; align-items: center; gap: 10px;
+    }
+    .btn-submit:hover { background: #fff7ed; transform: translateY(-2px); box-shadow: 0 10px 32px rgba(0,0,0,.25); }
+    .btn-submit:disabled { opacity: .65; cursor: not-allowed; transform: none; }
+    .form-message {
+      margin-top: 16px; padding: 14px 18px;
+      border-radius: var(--radius); font-size: 14px; font-weight: 600;
+      text-align: center; display: none;
+    }
+    .form-message.success { background: rgba(255,255,255,.15); color: #fff; border: 1px solid rgba(255,255,255,.25); display: block; }
+    .form-message.error { background: rgba(0,0,0,.2); color: #fca5a5; border: 1px solid rgba(252,165,165,.2); display: block; }
+    .spinner {
+      display: inline-block; width: 16px; height: 16px;
+      border: 2px solid rgba(124,45,10,.3); border-top-color: #7c2d0a;
+      border-radius: 50%; animation: spin .7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── FAQ ────────────────────────────────────── */
+    #faq { background: var(--bg); }
+    .faq-list {
+      max-width: 760px; margin: 52px auto 0;
+      display: flex; flex-direction: column; gap: 0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-question {
+      width: 100%; display: flex; justify-content: space-between; align-items: center;
+      gap: 16px; padding: 22px 28px;
+      background: none; border: none; cursor: pointer;
+      font-family: 'Poppins', sans-serif; font-size: 16px; font-weight: 700;
+      color: var(--navy); text-align: left;
+      transition: background var(--transition);
+    }
+    .faq-question:hover { background: var(--bg); }
+    .faq-question.open { color: var(--purple); }
+    .faq-icon {
+      flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%;
+      background: var(--bg); border: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      transition: background var(--transition), border-color var(--transition), transform var(--transition);
+    }
+    .faq-question.open .faq-icon { background: var(--purple); border-color: var(--purple); transform: rotate(45deg); }
+    .faq-icon svg { width: 14px; height: 14px; stroke: var(--muted); stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; transition: stroke var(--transition); }
+    .faq-question.open .faq-icon svg { stroke: #fff; }
+    .faq-answer {
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+      padding: 0 28px;
+    }
+    .faq-answer.open { max-height: 300px; padding: 0 28px 22px; }
+    .faq-answer p { font-size: 15px; color: var(--muted); line-height: 1.7; }
+
+    /* ── Footer ─────────────────────────────────── */
+    #footer { background: #020617; color: #94a3b8; padding: 64px 0 32px; }
+    .footer-grid {
+      display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 40px; margin-bottom: 48px;
+    }
+    .footer-logo { margin-bottom: 16px; }
+    .footer-logo img { height: 36px; width: auto; }
+    .footer-tagline { font-size: 14px; line-height: 1.65; color: #64748b; max-width: 220px; }
+    .footer-col-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 13px; font-weight: 700; color: #e2e8f0;
+      text-transform: uppercase; letter-spacing: .08em;
+      margin-bottom: 18px;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a {
+      font-size: 14px; color: #64748b;
+      transition: color var(--transition);
+    }
+    .footer-links a:hover { color: #fff; }
+    .footer-contact-items { display: flex; flex-direction: column; gap: 10px; }
+    .footer-contact-item { font-size: 14px; color: #64748b; display: flex; align-items: center; gap: 8px; }
+    .footer-contact-item svg { width: 15px; height: 15px; stroke: #086E77; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+    .footer-bottom {
+      border-top: 1px solid #1e293b; padding-top: 28px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 16px;
+    }
+    .footer-copy { font-size: 13px; color: #475569; }
+    .footer-socials { display: flex; align-items: center; gap: 12px; }
+    .footer-social {
+      width: 36px; height: 36px; border-radius: var(--radius);
+      background: #1e293b; border: 1px solid #334155;
+      display: flex; align-items: center; justify-content: center;
+      transition: background var(--transition), border-color var(--transition);
+    }
+    .footer-social:hover { background: var(--purple); border-color: var(--purple); }
+    .footer-social svg { width: 16px; height: 16px; stroke: #94a3b8; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; transition: stroke var(--transition); }
+    .footer-social:hover svg { stroke: #fff; }
+
+    /* ── Responsive ─────────────────────────────── */
+    @media (max-width: 960px) {
+      section { padding: 64px 0; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .btn-nav-cta { display: none; }
+      .details-grid { grid-template-columns: 1fr; gap: 40px; }
+      .details-cols { grid-template-columns: 1fr; }
+      .profiles-grid { grid-template-columns: 1fr; }
+      .why-proof-row { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+    @media (max-width: 640px) {
+      section { padding: 52px 0; }
+      #hero { min-height: 80vh; padding: 80px 0 72px; }
+      .hero-ctas { flex-direction: column; align-items: stretch; }
+      .hero-ctas .btn { text-align: center; justify-content: center; }
+      .hero-meta { flex-direction: column; gap: 4px; }
+      .hero-meta-sep { display: none; }
+      .form-row { grid-template-columns: 1fr; }
+      .agenda-time { width: 70px; font-size: 10px; padding: 16px 8px; }
+      .agenda-content { padding: 16px 16px; }
+      .why-proof-row { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .notify-form { padding: 24px 20px; }
+      .details-cols { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════════════ -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="logo/TA1.png" alt="TechAdvisor" style="height:44px;width:auto;max-width:none;" />
+      </a>
+
+      <ul class="nav-links">
+        <li>
+          <a href="sitios-web.html">
+            <span data-es>Páginas Web</span>
+            <span data-en>Websites</span>
+          </a>
+        </li>
+        <li>
+          <a href="redes-sociales.html">
+            <span data-es>Redes Sociales</span>
+            <span data-en>Social Media</span>
+          </a>
+        </li>
+        <li>
+          <a href="software.html">Software &amp; CRM</a>
+        </li>
+        <li>
+          <a href="eventos.html" class="active">
+            <span data-es>TechAdvisor Academy</span>
+            <span data-en>Events</span>
+          </a>
+        </li>
+        <li>
+          <a href="index.html#about">
+            <span data-es>Nosotros</span>
+            <span data-en>About</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="nav-right">
+        <button class="lang-toggle" id="langToggle" aria-label="Toggle language">EN</button>
+        <a href="#notify" class="btn-nav-cta">
+          <span data-es>Hablar con un Asesor</span>
+          <span data-en>Talk to an Advisor</span>
+        </a>
+        <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="sitios-web.html">
+      <span data-es>Páginas Web</span>
+      <span data-en>Websites</span>
+    </a>
+    <a href="redes-sociales.html">
+      <span data-es>Redes Sociales</span>
+      <span data-en>Social Media</span>
+    </a>
+    <a href="software.html">Software &amp; CRM</a>
+    <a href="eventos.html">
+      <span data-es>TechAdvisor Academy</span>
+      <span data-en>Events</span>
+    </a>
+    <a href="index.html#about">
+      <span data-es>Nosotros</span>
+      <span data-en>About</span>
+    </a>
+    <div class="mobile-menu-actions">
+      <a href="#notify" class="btn btn-primary btn-sm">
+        <span data-es>Hablar con un Asesor</span>
+        <span data-en>Talk to an Advisor</span>
+      </a>
+    </div>
+  </div>
+</nav>
+
+
+<!-- ══════════════════════════════════════════════
+     HERO
+══════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-bg-gradient" aria-hidden="true"></div>
+  <div class="hero-grid-overlay" aria-hidden="true"></div>
+  <div class="hero-glow-line" aria-hidden="true"></div>
+
+  <div class="container">
+    <div class="hero-inner fade-up">
+
+      <!-- Badge circular -->
+      <div class="hero-badge" aria-label="Próximamente / Coming Soon">
+        <span class="hero-badge-text">
+          <span data-es>PRÓXIMAMENTE</span>
+          <span data-en>COMING SOON</span>
+        </span>
+      </div>
+
+      <!-- Eyebrow -->
+      <div class="hero-eyebrow">
+        <span class="hero-eyebrow-dot"></span>
+        <span data-es>Houston, TX — Evento presencial exclusivo</span>
+        <span data-en>Houston, TX — Exclusive live event</span>
+        <span class="hero-eyebrow-dot"></span>
+      </div>
+
+      <!-- Título principal -->
+      <h1 class="hero-title">
+        <span class="word-el">TechAdvisor&nbsp;</span><span class="word-det">Academy</span>
+      </h1>
+
+      <!-- Subtítulo -->
+      <p class="hero-subtitle">
+        <span data-es>El evento que <span class="hl">enciende</span> tu negocio.</span>
+        <span data-en>The event that <span class="hl">ignites</span> your business.</span>
+      </p>
+
+      <!-- Descripción -->
+      <p class="hero-desc">
+        <span data-es>Un evento presencial en Houston, TX — exclusivo para contratistas hispanos que quieren llevar su empresa al siguiente nivel. Networking real, herramientas reales, resultados reales.</span>
+        <span data-en>A live event in Houston, TX — exclusively for Hispanic contractors ready to take their business to the next level. Real networking, real tools, real results.</span>
+      </p>
+
+      <!-- CTAs -->
+      <div class="hero-ctas">
+        <a href="#notify" class="btn btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+          <span data-es>Quiero ser notificado</span>
+          <span data-en>Notify me</span>
+        </a>
+        <a href="#details" class="btn btn-outline-white">
+          <span data-es>Ver detalles</span>
+          <span data-en>See details</span>
+        </a>
+      </div>
+
+      <!-- Meta info -->
+      <div class="hero-meta">
+        <span>Houston, TX</span>
+        <span class="hero-meta-sep"></span>
+        <span data-es>Fecha por confirmar</span>
+        <span data-en>Date TBD</span>
+        <span class="hero-meta-sep"></span>
+        <span data-es>Cupos limitados</span>
+        <span data-en>Limited seats</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     QUE ES EL DETONANTE
+══════════════════════════════════════════════ -->
+<section id="details">
+  <div class="container">
+
+    <div class="text-center fade-up">
+      <span class="eyebrow">
+        <span data-es>El evento</span>
+        <span data-en>The event</span>
+      </span>
+      <h2 class="section-title">
+        <span data-es>No es otro webinar.<br>Es el evento que <span class="hl">cambia</span> cómo opera tu empresa.</span>
+        <span data-en>This is not another webinar.<br>It's the event that <span class="hl">transforms</span> how your company operates.</span>
+      </h2>
+    </div>
+
+    <div class="details-grid fade-up">
+
+      <div class="details-text">
+        <p class="section-sub" style="margin-bottom:32px;">
+          <span data-es>TechAdvisor Academy es un evento presencial de medio día diseñado para contratistas hispanos en Houston que ya tienen operación y quieren escalar. No teórico. No genérico. Construido desde adentro de la industria.</span>
+          <span data-en>TechAdvisor Academy is a half-day live event designed for Hispanic contractors in Houston who already have an operation and want to scale. Not theoretical. Not generic. Built from inside the industry.</span>
+        </p>
+        <p style="font-size:16px; color:var(--muted); line-height:1.75; margin-bottom:20px;">
+          <span data-es>Vas a hacer networking con otros contratistas de tu ciudad, participar en workshops de tecnología y marketing, escuchar casos de estudio reales y salir con herramientas que puedes implementar el mismo día.</span>
+          <span data-en>You'll network with other contractors in your city, participate in technology and marketing workshops, hear real case studies, and leave with tools you can implement that same day.</span>
+        </p>
+        <p style="font-size:16px; color:var(--muted); line-height:1.75;">
+          <span data-es>Es para la comunidad hispana de contratistas. Hablaremos en tu idioma, sobre tus retos reales, con soluciones que ya probamos en nuestra propia empresa de construcción.</span>
+          <span data-en>It's for the Hispanic contractor community. We'll speak your language, address your real challenges, with solutions already tested in our own construction company.</span>
+        </p>
+      </div>
+
+      <div class="details-visual">
+        <div class="details-visual-bg" aria-hidden="true"></div>
+        <div class="details-visual-inner">
+          <div class="details-visual-icon">
+            <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <div class="details-visual-title">TechAdvisor Academy</div>
+          <p class="details-visual-sub">
+            <span data-es>Houston, TX &mdash; Fecha por confirmar</span>
+            <span data-en>Houston, TX &mdash; Date to be confirmed</span>
+          </p>
+          <div class="details-badge-row">
+            <div class="details-badge">
+              <span class="details-badge-dot"></span>
+              <span data-es>Solo para contratistas hispanos</span>
+              <span data-en>For Hispanic contractors only</span>
+            </div>
+            <div class="details-badge">
+              <span class="details-badge-dot"></span>
+              <span data-es>Evento de medio día presencial</span>
+              <span data-en>Half-day in-person event</span>
+            </div>
+            <div class="details-badge">
+              <span class="details-badge-dot--purple details-badge-dot"></span>
+              <span data-es>Cupos muy limitados</span>
+              <span data-en>Very limited seats</span>
+            </div>
+            <div class="details-badge">
+              <span class="details-badge-dot--purple details-badge-dot"></span>
+              <span data-es>100% bilingüe</span>
+              <span data-en>100% bilingual</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 3 columnas impacto -->
+    <div class="details-cols fade-up">
+      <div class="impact-col">
+        <div class="impact-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <h3 class="impact-title">
+          <span data-es>Conexiones reales</span>
+          <span data-en>Real connections</span>
+        </h3>
+        <p class="impact-desc">
+          <span data-es>Conoce contratistas que enfrentan los mismos retos. Construye relaciones de largo plazo dentro de tu comunidad.</span>
+          <span data-en>Meet contractors facing the same challenges. Build long-term relationships within your community.</span>
+        </p>
+      </div>
+      <div class="impact-col">
+        <div class="impact-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <h3 class="impact-title">
+          <span data-es>Estrategias aplicables</span>
+          <span data-en>Applicable strategies</span>
+        </h3>
+        <p class="impact-desc">
+          <span data-es>No teoría. Workshops prácticos con herramientas que puedes activar en tu empresa desde el mismo día del evento.</span>
+          <span data-en>No theory. Practical workshops with tools you can activate in your company from the very day of the event.</span>
+        </p>
+      </div>
+      <div class="impact-col">
+        <div class="impact-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <h3 class="impact-title">
+          <span data-es>Comunidad hispana</span>
+          <span data-en>Hispanic community</span>
+        </h3>
+        <p class="impact-desc">
+          <span data-es>Un espacio donde la barrera del idioma no existe. Donde se entiende de dónde vienes y a dónde quieres llegar.</span>
+          <span data-en>A space where the language barrier doesn't exist. Where people understand where you come from and where you want to go.</span>
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     AGENDA
+══════════════════════════════════════════════ -->
+<section id="agenda">
+  <div class="container">
+
+    <div class="text-center fade-up">
+      <span class="eyebrow">
+        <span data-es>La agenda</span>
+        <span data-en>The agenda</span>
+      </span>
+      <h2 class="section-title">
+        <span data-es>Un día que vale por un año<br>de <span class="hl">intentarlo solo</span></span>
+        <span data-en>One day worth a year<br>of <span class="hl">trying alone</span></span>
+      </h2>
+      <p class="section-sub">
+        <span data-es>Cada bloque del evento está diseñado para que salgas con algo concreto — no solo ideas.</span>
+        <span data-en>Every block of the event is designed so you leave with something concrete — not just ideas.</span>
+      </p>
+    </div>
+
+    <div class="agenda-list fade-up">
+
+      <div class="agenda-item">
+        <div class="agenda-time">
+          <span data-es>Apertura</span>
+          <span data-en>Opening</span>
+        </div>
+        <div class="agenda-content">
+          <div class="agenda-num">1</div>
+          <div class="agenda-body">
+            <div class="agenda-title">
+              <span data-es>Bienvenida y networking abierto</span>
+              <span data-en>Welcome and open networking</span>
+            </div>
+            <p class="agenda-desc">
+              <span data-es>Llega, conéctate. Conoce a los otros contratistas antes de que empiece el programa formal. Las mejores conversaciones del día suelen pasar aquí.</span>
+              <span data-en>Arrive and connect. Meet the other contractors before the formal program begins. The best conversations of the day often happen here.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="agenda-item">
+        <div class="agenda-time">
+          <span data-es>Bloque 1</span>
+          <span data-en>Block 1</span>
+        </div>
+        <div class="agenda-content">
+          <div class="agenda-num">2</div>
+          <div class="agenda-body">
+            <div class="agenda-title">
+              <span data-es>"Tu empresa digital" — Websites, CRM y redes que generan leads</span>
+              <span data-en>"Your digital business" — Websites, CRM and social media that generate leads</span>
+            </div>
+            <p class="agenda-desc">
+              <span data-es>Qué necesita tu presencia digital para que un prospecto te encuentre, te evalúe y te contacte. Sin tecnicismos. Con ejemplos reales de contratistas en Houston.</span>
+              <span data-en>What your digital presence needs for a prospect to find you, evaluate you, and contact you. No jargon. With real examples from contractors in Houston.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="agenda-item">
+        <div class="agenda-time">
+          <span data-es>Bloque 2</span>
+          <span data-en>Block 2</span>
+        </div>
+        <div class="agenda-content">
+          <div class="agenda-num">3</div>
+          <div class="agenda-body">
+            <div class="agenda-title">
+              <span data-es>Workshop práctico — Configura tu pipeline en vivo</span>
+              <span data-en>Practical workshop — Set up your pipeline live</span>
+            </div>
+            <p class="agenda-desc">
+              <span data-es>Manos en la computadora. Configura tu flujo de seguimiento de prospectos en vivo, con guía del equipo de TechAdvisor. Sales con algo funcionando.</span>
+              <span data-en>Hands on your computer. Set up your prospect follow-up flow live, guided by the TechAdvisor team. You leave with something working.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="agenda-item">
+        <div class="agenda-time">
+          <span data-es>Bloque 3</span>
+          <span data-en>Block 3</span>
+        </div>
+        <div class="agenda-content">
+          <div class="agenda-num">4</div>
+          <div class="agenda-body">
+            <div class="agenda-title">
+              <span data-es>Casos reales — Contratistas de Houston comparten sus resultados</span>
+              <span data-en>Real cases — Houston contractors share their results</span>
+            </div>
+            <p class="agenda-desc">
+              <span data-es>Contratistas como tú explican qué cambió en su empresa al implementar sistemas digitales. Números reales, obstáculos reales, soluciones reales.</span>
+              <span data-en>Contractors like you explain what changed in their business when they implemented digital systems. Real numbers, real obstacles, real solutions.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="agenda-item">
+        <div class="agenda-time">
+          <span data-es>Bloque 4</span>
+          <span data-en>Block 4</span>
+        </div>
+        <div class="agenda-content">
+          <div class="agenda-num">5</div>
+          <div class="agenda-body">
+            <div class="agenda-title">
+              <span data-es>"El siguiente paso" — Cómo escalar de $500K a $1M</span>
+              <span data-en>"The next step" — How to scale from $500K to $1M</span>
+            </div>
+            <p class="agenda-desc">
+              <span data-es>El salto más difícil en construcción no es empezar — es escalar con control. Este bloque muestra el mapa operativo que permite crecer sin que todo dependa del dueño.</span>
+              <span data-en>The hardest jump in construction isn't starting — it's scaling with control. This block shows the operational map that allows you to grow without everything depending on the owner.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="agenda-item">
+        <div class="agenda-time">
+          <span data-es>Cierre</span>
+          <span data-en>Closing</span>
+        </div>
+        <div class="agenda-content">
+          <div class="agenda-num">6</div>
+          <div class="agenda-body">
+            <div class="agenda-title">
+              <span data-es>Networking y cierre</span>
+              <span data-en>Networking and closing</span>
+            </div>
+            <p class="agenda-desc">
+              <span data-es>Termina el programa, pero empieza la red. Intercambia contactos, comparte lo aprendido y establece las conexiones que necesitabas para el siguiente nivel.</span>
+              <span data-en>The program ends, but the network begins. Exchange contacts, share what you learned, and build the connections you needed for the next level.</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="agenda-note fade-up">
+      <strong data-es>Nota:</strong>
+      <strong data-en>Note:</strong>
+      <span data-es> Agenda sujeta a cambios. Los bloques y tiempos finales se confirman 2 semanas antes del evento a todos los registrados.</span>
+      <span data-en> Agenda subject to changes. Final blocks and times are confirmed 2 weeks before the event to all registered attendees.</span>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     PARA QUIEN ES
+══════════════════════════════════════════════ -->
+<section id="for-whom">
+  <div class="container">
+
+    <div class="text-center fade-up">
+      <span class="eyebrow">
+        <span data-es>¿Es para ti?</span>
+        <span data-en>Is this for you?</span>
+      </span>
+      <h2 class="section-title">
+        <span data-es>Si reconoces tu empresa <span class="hl">en alguno de estos perfiles</span>, este evento es para ti</span>
+        <span data-en>If you recognize your company <span class="hl">in any of these profiles</span>, this event is for you</span>
+      </h2>
+    </div>
+
+    <div class="profiles-grid fade-up">
+
+      <div class="profile-card">
+        <div class="profile-num">
+          <span data-es>Perfil 01</span>
+          <span data-en>Profile 01</span>
+        </div>
+        <div class="profile-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <h3 class="profile-title">
+          <span data-es>El contratista con 2 a 5 años operando</span>
+          <span data-en>The contractor with 2 to 5 years operating</span>
+        </h3>
+        <p class="profile-desc">
+          <span data-es>Tienes clientes. Tienes trabajo. Pero no tienes sistema. Todo depende de ti y cada mes empieza desde cero. Quieres crecer sin que el negocio se convierta en un caos.</span>
+          <span data-en>You have clients. You have work. But you don't have a system. Everything depends on you and every month starts from zero. You want to grow without the business becoming chaos.</span>
+        </p>
+      </div>
+
+      <div class="profile-card">
+        <div class="profile-num">
+          <span data-es>Perfil 02</span>
+          <span data-en>Profile 02</span>
+        </div>
+        <div class="profile-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <h3 class="profile-title">
+          <span data-es>La empresa familiar con buena reputación</span>
+          <span data-en>The family business with a good reputation</span>
+        </h3>
+        <p class="profile-desc">
+          <span data-es>Hacen buenos trabajos. Los clientes quedan satisfechos. Pero la presencia digital es casi inexistente. Quieres modernizar sin perder la esencia de lo que construiste.</span>
+          <span data-en>You do great work. Clients are satisfied. But digital presence is almost nonexistent. You want to modernize without losing the essence of what you've built.</span>
+        </p>
+      </div>
+
+      <div class="profile-card">
+        <div class="profile-num">
+          <span data-es>Perfil 03</span>
+          <span data-en>Profile 03</span>
+        </div>
+        <div class="profile-icon">
+          <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <h3 class="profile-title">
+          <span data-es>El vendedor o project manager que quiere más</span>
+          <span data-en>The salesperson or project manager who wants more</span>
+        </h3>
+        <p class="profile-desc">
+          <span data-es>Eres parte del equipo de una empresa contratista. Quieres aprender cómo usar tecnología y marketing para cerrar más tratos y aportar más valor — o para arrancar tu propio negocio algún día.</span>
+          <span data-en>You're part of a contractor company's team. You want to learn how to use technology and marketing to close more deals and add more value — or to start your own business someday.</span>
+        </p>
+      </div>
+
+    </div>
+
+    <div class="profiles-cta fade-up">
+      <p>
+        <span data-es>Si te identificas con alguno, este evento es para ti.</span>
+        <span data-en>If you identify with any of these, this event is for you.</span>
+      </p>
+      <a href="#notify" class="btn btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+        <span data-es>Quiero ser notificado</span>
+        <span data-en>Notify me when it's ready</span>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     POR QUE TECHADVISOR
+══════════════════════════════════════════════ -->
+<section id="why-us">
+  <div class="why-bg" aria-hidden="true"></div>
+  <div class="container">
+
+    <div class="why-inner fade-up">
+      <span class="eyebrow">
+        <span data-es>Por qué TechAdvisor organiza esto</span>
+        <span data-en>Why TechAdvisor organizes this</span>
+      </span>
+      <h2 class="why-title">
+        <span data-es>Somos empresa de tecnología para contratistas.<br>Este evento <span class="hl">ES nuestra misión.</span></span>
+        <span data-en>We are a technology company for contractors.<br>This event <span class="hl">IS our mission.</span></span>
+      </h2>
+      <p class="why-desc">
+        <span data-es>TechAdvisor nació de adentro de la industria. Somos dueños de una empresa de construcción en Texas. Sabemos exactamente lo que es tener buenos trabajos pero malos sistemas. Pasamos por eso. Lo resolvimos. Y ahora lo enseñamos. TechAdvisor Academy es nuestra forma de compartir lo que realmente funciona con la comunidad hispana de contratistas — sin filtros, sin teoría, sin cursos genéricos.</span>
+        <span data-en>TechAdvisor was born from inside the industry. We own a construction company in Texas. We know exactly what it's like to have good work but bad systems. We went through it. We solved it. And now we teach it. TechAdvisor Academy is our way of sharing what truly works with the Hispanic contractor community — no filters, no theory, no generic courses.</span>
+      </p>
+
+      <div class="why-proof-row">
+        <div class="why-proof">
+          <div class="why-proof-num">Texas</div>
+          <div class="why-proof-label">
+            <span data-es>empresa de construcción propia</span>
+            <span data-en>own construction company</span>
+          </div>
+        </div>
+        <div class="why-proof">
+          <div class="why-proof-num">Houston</div>
+          <div class="why-proof-label">
+            <span data-es>base operativa — mercado real</span>
+            <span data-en>operational base — real market</span>
+          </div>
+        </div>
+        <div class="why-proof">
+          <div class="why-proof-num">2</div>
+          <div class="why-proof-label">
+            <span data-es>empresas reales detrás del evento</span>
+            <span data-en>real companies behind this event</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     FORM DE NOTIFICACION
+══════════════════════════════════════════════ -->
+<section id="notify">
+  <div class="notify-bg" aria-hidden="true"></div>
+  <div class="container">
+
+    <div class="notify-inner fade-up">
+      <span class="notify-eyebrow">
+        <span data-es>Regístrate ahora</span>
+        <span data-en>Register now</span>
+      </span>
+      <h2 class="notify-title">
+        <span data-es>Quiero ser notificado</span>
+        <span data-en>Notify me</span>
+      </h2>
+      <p class="notify-sub">
+        <span data-es>Cupos limitados. Sé el primero en saber fecha, lugar y precio especial de early bird.</span>
+        <span data-en>Limited seats. Be the first to know the date, location and special early bird price.</span>
+      </p>
+
+      <div class="notify-form">
+        <form id="notifyForm" novalidate>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="f_nombre">
+                <span data-es>Nombre</span>
+                <span data-en>Name</span>
+              </label>
+              <input class="form-input" type="text" id="f_nombre" name="nombre" placeholder="Tu nombre completo" required autocomplete="name" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="f_telefono">
+                <span data-es>Teléfono</span>
+                <span data-en>Phone</span>
+              </label>
+              <input class="form-input" type="tel" id="f_telefono" name="telefono" placeholder="(713) 000-0000" autocomplete="tel" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="f_email">Email</label>
+              <input class="form-input" type="email" id="f_email" name="email" placeholder="tu@email.com" required autocomplete="email" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="f_empresa">
+                <span data-es>Empresa / Oficio</span>
+                <span data-en>Company / Trade</span>
+              </label>
+              <input class="form-input" type="text" id="f_empresa" name="empresa" placeholder="Roofing, HVAC, Plomería..." />
+            </div>
+          </div>
+
+          <div class="form-row-single">
+            <div class="form-group">
+              <label class="form-label" for="f_ciudad">
+                <span data-es>Ciudad</span>
+                <span data-en>City</span>
+              </label>
+              <input class="form-input" type="text" id="f_ciudad" name="ciudad" placeholder="Houston, TX" autocomplete="address-level2" />
+            </div>
+          </div>
+
+          <!-- hidden service field -->
+          <input type="hidden" name="service" value="detonante" />
+
+          <div class="form-submit-wrap">
+            <button type="submit" class="btn-submit" id="submitBtn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+              <span data-es>Notificarme del evento</span>
+              <span data-en>Notify me about the event</span>
+            </button>
+          </div>
+
+          <div class="form-message" id="formMessage"></div>
+
+        </form>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     FAQ
+══════════════════════════════════════════════ -->
+<section id="faq">
+  <div class="container">
+
+    <div class="text-center fade-up">
+      <span class="eyebrow">
+        <span data-es>Preguntas frecuentes</span>
+        <span data-en>Frequently asked questions</span>
+      </span>
+      <h2 class="section-title">
+        <span data-es>Todo lo que necesitas <span class="hl">saber</span></span>
+        <span data-en>Everything you need to <span class="hl">know</span></span>
+      </h2>
+    </div>
+
+    <div class="faq-list fade-up">
+
+      <!-- 1 -->
+      <div class="faq-item">
+        <button class="faq-question" type="button" aria-expanded="false">
+          <span>
+            <span data-es>¿Cuándo es el evento?</span>
+            <span data-en>When is the event?</span>
+          </span>
+          <span class="faq-icon">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </button>
+        <div class="faq-answer">
+          <p>
+            <span data-es>La fecha exacta está por confirmar. Regístrate en el formulario de arriba para ser el primero en saberlo — y para acceder al precio especial de early bird antes de que se abra al público general.</span>
+            <span data-en>The exact date is yet to be confirmed. Register in the form above to be the first to know — and to access the special early bird price before it opens to the general public.</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- 2 -->
+      <div class="faq-item">
+        <button class="faq-question" type="button" aria-expanded="false">
+          <span>
+            <span data-es>¿Cuánto cuesta la entrada?</span>
+            <span data-en>How much does admission cost?</span>
+          </span>
+          <span class="faq-icon">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </button>
+        <div class="faq-answer">
+          <p>
+            <span data-es>El precio definitivo aún no está definido. Los que se registren antes del anuncio oficial tendrán acceso a early bird pricing — un precio preferencial por haber confiado desde el principio.</span>
+            <span data-en>The final price is not yet defined. Those who register before the official announcement will have access to early bird pricing — a preferential price for trusting from the beginning.</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- 3 -->
+      <div class="faq-item">
+        <button class="faq-question" type="button" aria-expanded="false">
+          <span>
+            <span data-es>¿Es solo para contratistas de Houston?</span>
+            <span data-en>Is it only for Houston contractors?</span>
+          </span>
+          <span class="faq-icon">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </button>
+        <div class="faq-answer">
+          <p>
+            <span data-es>El evento se realiza en Houston, TX, pero son bienvenidos contratistas de todo Texas y del sur de Estados Unidos. Si tienes operación en la región y quieres escalar, este evento es para ti.</span>
+            <span data-en>The event takes place in Houston, TX, but contractors from all of Texas and the southern United States are welcome. If you operate in the region and want to scale, this event is for you.</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- 4 -->
+      <div class="faq-item">
+        <button class="faq-question" type="button" aria-expanded="false">
+          <span>
+            <span data-es>¿En qué idioma es el evento?</span>
+            <span data-en>What language is the event in?</span>
+          </span>
+          <span class="faq-icon">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </button>
+        <div class="faq-answer">
+          <p>
+            <span data-es>Completamente bilingüe: español e inglés. El evento está diseñado para la comunidad hispana de contratistas, así que el español es tan bienvenido como el inglés en todo momento.</span>
+            <span data-en>Completely bilingual: Spanish and English. The event is designed for the Hispanic contractor community, so Spanish is just as welcome as English at all times.</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- 5 -->
+      <div class="faq-item">
+        <button class="faq-question" type="button" aria-expanded="false">
+          <span>
+            <span data-es>¿Puedo llevar a mi equipo?</span>
+            <span data-en>Can I bring my team?</span>
+          </span>
+          <span class="faq-icon">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </button>
+        <div class="faq-answer">
+          <p>
+            <span data-es>Sí. Hay plazas limitadas por empresa, pero puedes traer a vendedores, project managers o socios. Si quieres reservar plazas para un grupo, contáctanos directamente para coordinar disponibilidad.</span>
+            <span data-en>Yes. There are limited spots per company, but you can bring salespeople, project managers, or partners. If you want to reserve spots for a group, contact us directly to coordinate availability.</span>
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════ -->
+<footer id="footer">
+  <div class="container">
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <img src="logo/TA1.png" alt="TechAdvisor" height="36" style="filter:brightness(0) invert(1);" />
+        </div>
+        <p class="footer-tagline">
+          <span data-es>Empresa de tecnología para contratistas hispanos. Websites, software, redes y eventos. Houston, TX.</span>
+          <span data-en>Technology company for Hispanic contractors. Websites, software, social media and events. Houston, TX.</span>
+        </p>
+      </div>
+
+      <div>
+        <div class="footer-col-title">
+          <span data-es>Servicios</span>
+          <span data-en>Services</span>
+        </div>
+        <ul class="footer-links">
+          <li>
+            <a href="sitios-web.html">
+              <span data-es>Páginas Web</span>
+              <span data-en>Websites</span>
+            </a>
+          </li>
+          <li>
+            <a href="redes-sociales.html">
+              <span data-es>Redes Sociales</span>
+              <span data-en>Social Media</span>
+            </a>
+          </li>
+          <li><a href="software.html">Software &amp; CRM</a></li>
+          <li>
+            <a href="eventos.html">TechAdvisor Academy</a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">
+          <span data-es>Empresa</span>
+          <span data-en>Company</span>
+        </div>
+        <ul class="footer-links">
+          <li>
+            <a href="index.html#about">
+              <span data-es>Nosotros</span>
+              <span data-en>About</span>
+            </a>
+          </li>
+          <li>
+            <a href="index.html#proof">
+              <span data-es>Casos de estudio</span>
+              <span data-en>Case Studies</span>
+            </a>
+          </li>
+          <li>
+            <a href="index.html#portafolio">
+              <span data-es>Portafolio</span>
+              <span data-en>Portfolio</span>
+            </a>
+          </li>
+          <li>
+            <a href="index.html#metodo-estructura">
+              <span data-es>Metodología</span>
+              <span data-en>Methodology</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">
+          <span data-es>Contacto</span>
+          <span data-en>Contact</span>
+        </div>
+        <div class="footer-contact-items">
+          <div class="footer-contact-item">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10a19.79 19.79 0 01-3.07-8.67A2 2 0 012 1.27h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 9.09A16 16 0 0015 18l1.09-1.09a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            (832) 865-5743
+          </div>
+          <div class="footer-contact-item">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            info@techadvisor.marketing
+          </div>
+          <div class="footer-contact-item">
+            <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            @techadvisor.marketing
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-copy">
+        &copy; 2026 TechAdvisor.
+        <span data-es>Todos los derechos reservados.</span>
+        <span data-en>All rights reserved.</span>
+        <span style="margin-left:8px; color:#334155;">
+          <span data-es>Diseñado por TechAdvisor.</span>
+          <span data-en>Designed by TechAdvisor.</span>
+        </span>
+      </div>
+      <div class="footer-socials">
+        <a href="https://instagram.com/techadvisor.marketing" class="footer-social" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+        <a href="#" class="footer-social" target="_blank" rel="noopener" aria-label="TikTok">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12a4 4 0 104 4V4a5 5 0 005 5"/></svg>
+        </a>
+        <a href="mailto:info@techadvisor.marketing" class="footer-social" aria-label="Email">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+/* ── BILINGUAL ─────────────────────────────── */
+const html     = document.documentElement;
+const toggle   = document.getElementById('langToggle');
+let currentLang = 'es';
+
+function setLang(lang) {
+  currentLang = lang;
+  html.setAttribute('lang', lang);
+  toggle.textContent = lang === 'es' ? 'EN' : 'ES';
+
+  // Update placeholders by language
+  const placeholders = {
+    es: {
+      f_nombre:   'Tu nombre completo',
+      f_telefono: '(713) 000-0000',
+      f_email:    'tu@email.com',
+      f_empresa:  'Roofing, HVAC, Plomería...',
+      f_ciudad:   'Houston, TX'
+    },
+    en: {
+      f_nombre:   'Your full name',
+      f_telefono: '(713) 000-0000',
+      f_email:    'your@email.com',
+      f_empresa:  'Roofing, HVAC, Plumbing...',
+      f_ciudad:   'Houston, TX'
+    }
+  };
+  const ph = placeholders[lang];
+  Object.keys(ph).forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.placeholder = ph[id];
+  });
+}
+
+toggle.addEventListener('click', () => {
+  setLang(currentLang === 'es' ? 'en' : 'es');
+});
+
+/* ── NAVBAR SCROLL ─────────────────────────── */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 20);
+}, { passive: true });
+
+/* ── HAMBURGER ─────────────────────────────── */
+const hamburger  = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+
+hamburger.addEventListener('click', () => {
+  const isOpen = hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open', isOpen);
+  hamburger.setAttribute('aria-expanded', String(isOpen));
+});
+
+// Close on mobile link click
+mobileMenu.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    hamburger.classList.remove('open');
+    mobileMenu.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
+  });
+});
+
+/* ── FADE UP ───────────────────────────────── */
+const fadeEls = document.querySelectorAll('.fade-up');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+fadeEls.forEach(el => io.observe(el));
+
+/* ── FAQ ACCORDION ─────────────────────────── */
+document.querySelectorAll('.faq-question').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item   = btn.closest('.faq-item');
+    const answer = item.querySelector('.faq-answer');
+    const isOpen = btn.classList.contains('open');
+
+    // Close all
+    document.querySelectorAll('.faq-question.open').forEach(q => {
+      q.classList.remove('open');
+      q.setAttribute('aria-expanded', 'false');
+      q.closest('.faq-item').querySelector('.faq-answer').classList.remove('open');
+    });
+
+    // Open clicked if was closed
+    if (!isOpen) {
+      btn.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
+      answer.classList.add('open');
+    }
+  });
+});
+
+/* ── FORM SUBMIT → GHL WEBHOOK ─────────────── */
+const form       = document.getElementById('notifyForm');
+const submitBtn  = document.getElementById('submitBtn');
+const formMsg    = document.getElementById('formMessage');
+// ── Reemplaza con el webhook de tu workflow "Notificación Academia" en GHL
+const WEBHOOK    = 'https://services.leadconnectorhq.com/hooks/WC2Ux64nVCG0QO4VSYZT/webhook-trigger/cbf36c88-f50c-454e-b994-b403003d3c26';
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const nombre   = document.getElementById('f_nombre').value.trim();
+  const email    = document.getElementById('f_email').value.trim();
+
+  if (!nombre || !email) {
+    formMsg.className = 'form-message error';
+    formMsg.textContent = currentLang === 'es'
+      ? 'Por favor completa nombre y email para continuar.'
+      : 'Please fill in your name and email to continue.';
+    return;
+  }
+
+  // Loading state
+  submitBtn.disabled = true;
+  const originalHTML = submitBtn.innerHTML;
+  submitBtn.innerHTML = '<span class="spinner"></span>';
+
+  const payload = {
+    nombre:   nombre,
+    telefono: document.getElementById('f_telefono').value.trim(),
+    email:    email,
+    empresa:  document.getElementById('f_empresa').value.trim(),
+    ciudad:   document.getElementById('f_ciudad').value.trim(),
+    service:  'detonante',
+    source:   'academia',
+    lang:     currentLang
+  };
+
+  try {
+    await fetch(WEBHOOK, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+
+    // Success
+    formMsg.className = 'form-message success';
+    formMsg.textContent = currentLang === 'es'
+      ? '¡Listo! Te avisamos en cuanto tengamos fecha confirmada. Revisa tu email.'
+      : 'Done! We\'ll notify you as soon as the date is confirmed. Check your email.';
+    form.reset();
+
+  } catch (err) {
+    formMsg.className = 'form-message error';
+    formMsg.textContent = currentLang === 'es'
+      ? 'Algo salió mal. Inténtalo de nuevo o escríbenos a info@techadvisor.marketing'
+      : 'Something went wrong. Try again or write to info@techadvisor.marketing';
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.innerHTML = originalHTML;
+    // Re-apply bilingual state
+    setLang(currentLang);
+  }
+});
+</script>
+
+</body>
+</html>
