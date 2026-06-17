@@ -1597,7 +1597,7 @@
                 <option value="otro" data-es>Otro / No sé por dónde empezar</option>
               </select>
             </div>
-            <button type="submit" id="indexSubmitBtn" style="width:100%;padding:14px;background:var(--orange);color:#fff;border:none;border-radius:8px;font-family:'Poppins',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:background .2s,transform .2s;">
+            <button type="button" id="indexSubmitBtn" onclick="sendContactForm()" style="width:100%;padding:14px;background:var(--orange);color:#fff;border:none;border-radius:8px;font-family:'Poppins',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:background .2s,transform .2s;">
               <span data-es>Quiero que me contacten</span>
               <span data-en>Contact me</span>
             </button>
@@ -1729,68 +1729,47 @@
 </script>
 
 <script>
-/* ── Index Contact Form → GHL ── */
-(function() {
-  // Reemplaza con el webhook de tu workflow "Contacto General TechAdvisor" en GHL
-  var WEBHOOK_CONTACTO = 'https://services.leadconnectorhq.com/hooks/WC2Ux64nVCG0QO4VSYZT/webhook-trigger/920bb175-5f5f-42cf-b90b-235aafe129f1';
+function sendContactForm() {
+  var name    = document.querySelector('#indexContactForm [name="name"]').value.trim();
+  var phone   = document.querySelector('#indexContactForm [name="phone"]').value.trim();
+  var interes = document.querySelector('#indexContactForm [name="interes"]').value;
+  var lang    = document.documentElement.getAttribute('lang');
+  var btn     = document.getElementById('indexSubmitBtn');
+  var msg     = document.getElementById('indexFormMsg');
 
-  var form      = document.getElementById('indexContactForm');
-  var submitBtn = document.getElementById('indexSubmitBtn');
-  var msgEl     = document.getElementById('indexFormMsg');
-  if (!form) return;
+  if (!name || !phone) {
+    msg.style.display = 'block';
+    msg.style.color = '#f87171';
+    msg.textContent = lang === 'es' ? 'Por favor completa nombre y teléfono.' : 'Please fill in your name and phone.';
+    return;
+  }
 
-  form.addEventListener('submit', function(e) {
-    e.preventDefault();
-    if (submitBtn.disabled) return;
-    var lang = document.documentElement.getAttribute('lang');
-    var data = {
-      name:   form.elements['name'].value.trim(),
-      phone:  form.elements['phone'].value.trim(),
-      interes: form.elements['interes'].value,
-      source: 'index-contacto',
-      lang:   lang
-    };
-    if (!data.name || !data.phone) {
-      msgEl.style.display = 'block';
-      msgEl.style.color = '#f87171';
-      msgEl.textContent = lang === 'es'
-        ? 'Por favor completa nombre y teléfono.'
-        : 'Please provide your name and phone.';
-      return;
-    }
-    submitBtn.disabled = true;
-    submitBtn.innerHTML = '<span style="display:inline-block;width:18px;height:18px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;"></span>';
-    msgEl.style.display = 'none';
+  btn.disabled = true;
+  btn.textContent = '...';
+  msg.style.display = 'none';
 
-    fetch(WEBHOOK_CONTACTO, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(data)
-    })
-    .then(function() {
-      msgEl.style.display = 'block';
-      msgEl.style.color = '#4ade80';
-      msgEl.textContent = lang === 'es'
-        ? '¡Listo! Te contactamos en menos de 24 horas.'
-        : 'Done! We\'ll reach out within 24 hours.';
-      form.reset();
-    })
-    .catch(function() {
-      msgEl.style.display = 'block';
-      msgEl.style.color = '#4ade80';
-      msgEl.textContent = lang === 'es'
-        ? 'Mensaje recibido. Te contactamos pronto.'
-        : 'Message received. We\'ll be in touch soon.';
-      form.reset();
-    })
-    .finally(function() {
-      submitBtn.disabled = false;
-      submitBtn.innerHTML = lang === 'es'
-        ? 'Quiero que me contacten'
-        : 'Contact me';
-    });
+  fetch('https://services.leadconnectorhq.com/hooks/WC2Ux64nVCG0QO4VSYZT/webhook-trigger/920bb175-5f5f-42cf-b90b-235aafe129f1', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name: name, phone: phone, interes: interes, source: 'index-contacto', lang: lang })
+  })
+  .then(function() {
+    msg.style.display = 'block';
+    msg.style.color = '#4ade80';
+    msg.textContent = lang === 'es' ? '¡Listo! Te contactamos en menos de 24 horas.' : 'Done! We\'ll reach out within 24 hours.';
+    document.getElementById('indexContactForm').reset();
+  })
+  .catch(function(err) {
+    console.error('Webhook error:', err);
+    msg.style.display = 'block';
+    msg.style.color = '#f87171';
+    msg.textContent = lang === 'es' ? 'Error al enviar. Llámanos: (832) 330-0084' : 'Error sending. Call us: (832) 330-0084';
+  })
+  .finally(function() {
+    btn.disabled = false;
+    btn.textContent = lang === 'es' ? 'Quiero que me contacten' : 'Contact me';
   });
-})();
+}
 </script>
 
 </body>
