@@ -1707,11 +1707,11 @@
       var lang = htmlEl.getAttribute('lang');
 
       var data = {
-        name:    form.name    ? form.name.value.trim()    : '',
-        phone:   form.phone   ? form.phone.value.trim()   : '',
-        company: form.company ? form.company.value.trim() : '',
+        name:    form.elements['name']    ? form.elements['name'].value.trim()    : '',
+        phone:   form.elements['phone']   ? form.elements['phone'].value.trim()   : '',
+        company: form.elements['company'] ? form.elements['company'].value.trim() : '',
         service: 'pagina-web',
-        message: form.message ? form.message.value.trim() : '',
+        message: form.elements['message'] ? form.elements['message'].value.trim() : '',
         source:  'pagina-web'
       };
 

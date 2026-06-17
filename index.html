@@ -1744,9 +1744,9 @@
     if (submitBtn.disabled) return;
     var lang = document.documentElement.getAttribute('lang');
     var data = {
-      name:   form.name.value.trim(),
-      phone:  form.phone.value.trim(),
-      interes: form.interes.value,
+      name:   form.elements['name'].value.trim(),
+      phone:  form.elements['phone'].value.trim(),
+      interes: form.elements['interes'].value,
       source: 'index-contacto',
       lang:   lang
     };
